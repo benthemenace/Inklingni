@@ -1767,7 +1767,7 @@ const MOODS=['Rough','Low','Okay','Good','Great'],IMPS=['Not at all','A little',
 const CRISIS='If you are thinking about ending your life or hurting yourself, you deserve support right now. Call or text 988 in the United States, or find a local line at findahelpline.com. If you are in danger, call your local emergency number. The Panic button is always at the bottom of the screen.';
 function mfName(i){return (MLIB[i]||[''])[0]}
 function mchkClose(){const o=$('mchk');if(o)o.remove()}
-window.__lockIntro=function(){if(window.__introLock&&window.__ilw)return;window.__introLock=true;let e=0;const t0=Date.now();window.__ilw=setInterval(()=>{const busy=document.getElementById('petpick')||document.getElementById('mchk')||document.getElementById('bodyq')||document.getElementById('introcover');e=busy?0:e+1;if(e>=4||Date.now()-t0>1800000){window.__introLock=false;window.__introFlow=false;clearInterval(window.__ilw);window.__ilw=0}},400)};
+window.__lockIntro=function(){if(window.__introLock&&window.__ilw)return;window.__introLock=true;let e=0;const t0=Date.now();window.__ilw=setInterval(()=>{const busy=document.getElementById('petpick')||document.getElementById('mchk')||document.getElementById('bodyq')||document.getElementById('introcover')||document.getElementById('labintro');e=busy?0:e+1;if(e>=4||Date.now()-t0>1800000){window.__introLock=false;window.__introFlow=false;clearInterval(window.__ilw);window.__ilw=0}},400)};
 function mindCheck(){if($('mchk'))return;S.mchk=S.mchk||[];S.mfocus=S.mfocus||null;const first=!S.mfocus&&!S.mquizDone;if(first)window.__lockIntro();const o=document.createElement('div');o.id='mchk';o.setAttribute('role','dialog');o.setAttribute('aria-label',first?'Mind intro quiz':'Daily check-in');document.body.append(o);
 const st={focus:(S.mfocus||[]).slice(),mood:null,imp:null,help:S.mhelp||null,note:''};const prev=S.mchk[S.mchk.length-1];
 const btnRow=(arr,sel,on)=>{const r=el('div',null,'mrow');arr.forEach((t,i)=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',String(sel()===i));b.onclick=()=>{on(i);[...r.children].forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)))};r.append(b)});return r};
@@ -1787,7 +1787,7 @@ o.append(el('h3','How much is it getting in the way today?','sh'),btnRow(IMPS,()
 const dt=document.createElement('details');const sm=document.createElement('summary');sm.textContent='My focus areas (tap to change)';dt.append(sm,focusList(),crisisBox());o.append(dt);
 o.append(el('h3','What is new or different?','sh'));const ta=document.createElement('textarea');ta.rows=3;ta.setAttribute('aria-label','What changed');ta.placeholder='Optional';ta.oninput=()=>{st.note=ta.value};o.append(ta);
 const sv=el('button','Save check-in');sv.onclick=()=>finish(false);const sk=el('button','Not today');sk.onclick=()=>finish(true);o.append(sv,sk)}
-function mindGate(){try{if(location.hash!=='#mind')return;if(!S.mdone)S.mdone={};if(!S.mdone[day()])mindCheck()}catch(e){}}
+function mindGate(){try{if(location.hash!=='#mind')return;if(window.__secGate&&window.__secGate('mind'))return;if(!S.mdone)S.mdone={};if(!S.mdone[day()])mindCheck()}catch(e){}}
 window.addEventListener('hashchange',()=>{if(location.hash!=='#mind'&&!window.__introFlow)mchkClose();setTimeout(mindGate,50)});document.addEventListener('click',e=>{const nb=e.target.closest&&e.target.closest('#top nav button');if(nb&&nb.dataset.t!=='mind')mchkClose();const b=e.target.closest&&e.target.closest('#top nav button[data-t=mind]');if(b)setTimeout(mindGate,80)});setTimeout(mindGate,700);
 window.__skipNote=function(){const k=S.mskip;if(!k)return null;const w=el('div');w.style.cssText='border:3px dashed #17220f;padding:8px;margin:0 0 8px';const m=[];if(k.focus)m.push('focus areas');if(k.imp)m.push('how much it affects you');if(k.help)m.push('support');w.append(el('p','You skipped part of the intro quiz ('+m.join(', ')+'). Finish it so the app can tailor your Mind tab, library and daily practice to you.'));const b=el('button','Finish the quiz');b.onclick=()=>{S.mquizDone=0;S.mfocus=null;mindCheck()};w.append(b);return w};
 function drawMindFocus(){const m=$('path');if(!m)return;let c=document.getElementById('mfocusCard');if(!c){c=document.createElement('div');c.id='mfocusCard';c.className='card';c.setAttribute('data-nochip','');m.parentElement.before(c)}c.textContent='';const F=S.mfocus||[];c.append(el('h3','Your focus','sh'));if(window.__skipNote)c.append(window.__skipNote());if(!F.length){c.append(el('p','Take the intro quiz to tailor your practice and library.','hint'));const q=el('button','Take the intro quiz');q.onclick=()=>{S.mquizDone=0;S.mfocus=null;mindCheck()};c.append(q);return}
@@ -2515,7 +2515,7 @@ function applySprite(){const sp=SPR9[(S.pet&&S.pet.icon)||0],e=sp.es||[2,2];MAP=
 {const st=document.createElement('style');st.textContent='#petpick,#rstbox{position:fixed;inset:0;z-index:70;background:var(--bg,#a9bc8f);color:#17220f;overflow:auto;padding:18px;text-align:center}#petpick h1,#rstbox h1{font-size:22px;margin:6px 0 10px}.ppg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px auto;max-width:420px}.ppg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px!important;margin:0!important;font:600 13px Lexend,sans-serif!important;min-height:0!important}.ppg button[aria-pressed=true]{background:#17220f!important;color:#d6e4bd!important}#petpick input,#rstbox input{display:block;width:100%;max-width:320px;margin:8px auto;padding:10px;font-size:16px}#petpick .pm{font-weight:700;margin:6px 0}#petpick .act button,#rstbox .act button{margin:6px 4px;min-width:120px}#rstbox .dng{background:#17220f!important;color:#d6e4bd!important}';document.head.append(st)}
 function pickPet(then){try{const old=$('petpick');if(old)old.remove();const ov=document.createElement('div');ov.id='petpick';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Choose a monster');let icon=S.pet?S.pet.icon||0:0,name=S.pet?S.pet.name:'';const h=el('h1','Choose your monster'),pm=el('p','','pm'),g=el('div',null,'ppg'),inp=document.createElement('input');inp.placeholder='Name it';inp.setAttribute('aria-label','Monster name');inp.maxLength=14;inp.value=name;inp.oninput=()=>{name=inp.value};const say=()=>{pm.textContent=SPR9[icon].n+': traditional symbol of '+SPR9[icon].m.toLowerCase()+'.'};SPR9.forEach((sp,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',sp.n);b.setAttribute('aria-pressed',String(icon===n));b.innerHTML='<svg viewBox="0 0 16 13" width="56" height="46" shape-rendering="crispEdges"><path d="'+px(mkRows(sp))+'" fill="currentColor"/></svg><span>'+sp.n+'</span>';b.onclick=()=>{icon=n;if(!name||SPR9.some(x=>x.n===name)){name=sp.n;inp.value=name}g.querySelectorAll('button').forEach((x,m)=>x.setAttribute('aria-pressed',String(m===n)));say()};g.append(b)});say();const act=el('div',null,'act'),ok=el('button','Save'),no=el('button','Cancel');ok.onclick=()=>{S.pet={icon,name:(name||'').trim()||SPR9[icon].n};save();ov.remove();try{applySprite();render();careBar()}catch(e){}toast('Your monster is '+S.pet.name+'.');if(then)then()};no.onclick=()=>ov.remove();act.append(ok,no);ov.append(h,el('p','Your progress, level and cards all stay. Only the look and name change.'),g,pm,inp,act);document.body.append(ov);ov.scrollTop=0}catch(e){}}
 function resetAll(){try{if($('rstbox'))return;const ov=document.createElement('div');ov.id='rstbox';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Reset everything');const inp=document.createElement('input');inp.placeholder='Type RESET';inp.setAttribute('aria-label','Type RESET to confirm');inp.autocomplete='off';const go2=el('button','Erase everything','dng'),no=el('button','Keep my data'),dl=el('button','Download a backup first');go2.disabled=true;inp.oninput=()=>{go2.disabled=inp.value.trim().toUpperCase()!=='RESET'};no.onclick=()=>ov.remove();dl.onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='inkling-backup.json';document.body.append(a);a.click();a.remove();toast('Backup downloaded')}catch(e){}};go2.onclick=async()=>{go2.disabled=true;go2.textContent='Erasing...';try{await disintegrate()}catch(e){}try{if(ref){try{await ref.delete()}catch(e){try{await ref.set({})}catch(_){}}}}catch(e){}try{Object.keys(localStorage).filter(k=>/^ink/i.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{await new Promise(r=>{const q=indexedDB.deleteDatabase('inkimg');q.onsuccess=q.onerror=q.onblocked=()=>r()})}catch(e){}try{loaded=false;ref=null}catch(e){}try{localStorage.setItem('ink_reset','1')}catch(e){}location.hash='';location.reload()};const act=el('div',null,'act');act.append(go2,dl,no);ov.append(el('h1','Reset the whole app?'),el('p','This erases your monster, level, ink, streaks, flash book, drawings, chests, notes and every setting. It cannot be undone.'),el('p','Type RESET to confirm.'),inp,act);document.body.append(ov);try{inp.focus()}catch(e){}}catch(e){}}
-function redoIntro(){try{window.__clearQuizzes&&window.__clearQuizzes()}catch(e){}window.__skipAll=false;window.__introFlow=true;try{S.introChain=1;save()}catch(_){}window.__lockIntro&&window.__lockIntro();pickPet(()=>{try{S.mquizDone=false;S.mfocus=null;S.mdone={};save();location.hash='mind';setTimeout(()=>{try{mindGate()}catch(e){}},300)}catch(e){}})}
+function redoIntro(){try{window.__clearQuizzes&&window.__clearQuizzes()}catch(e){}window.__skipAll=false;window.__introFlow=true;try{S.introChain=1;S.tabSeen={};save()}catch(_){}window.__lockIntro&&window.__lockIntro();const fin=()=>{try{S.mquizDone=false;S.mfocus=null;S.mdone={};S.introChain=0;save()}catch(e){}window.__introFlow=false;try{location.hash='home'}catch(_){}};if(window.labIntro)window.labIntro(()=>pickPet(fin),{pick:true});else pickPet(fin)}
 {const loc=$('loc');if(loc){if(!$('repet')){const h=el('h3','Your monster and intro','sh'),b1=el('button','Choose a new monster','big'),b2=el('button','Redo the intro','big');b1.id='repet';b2.id='redo';b1.onclick=()=>{loc.hidden=true;pickPet()};b2.onclick=()=>{loc.hidden=true;redoIntro()};loc.append(h,b1,b2)}
 {const loc=$('loc');if(loc&&!$('renm')){const ni=document.createElement('input');ni.id='renm';ni.maxLength=14;ni.placeholder='Monster name';ni.setAttribute('aria-label','Monster name');ni.value=(S.pet&&S.pet.name)||'';const nb=el('button','Rename my monster','big'),nm2=el('p','','hint');nb.id='renb';nm2.id='renmsg';nb.onclick=()=>{const v=ni.value.trim().slice(0,14);if(!v){nm2.textContent='Type a name first.';return}S.pet=S.pet||{icon:0};S.pet.name=v;save();try{render()}catch(_){}nm2.textContent='Renamed to '+v+'. Friends see the new name next time you message them.'};loc.append(ni,nb,nm2)}}
 if(!$('wipe')){const h=el('h3','Reset','sh'),rb=el('button','Reset the entire app','big lnk');rb.id='wipe';loc.append(h,rb)}setTimeout(()=>{const rb=$('wipe');if(rb){rb.textContent='\u26A0 Reset the entire app';rb.className='big';rb.style.setProperty('background','#17220f','important');rb.style.setProperty('color','#d6e4bd','important');rb.style.setProperty('text-decoration','none','important');rb.style.setProperty('margin-top','8px');rb.onclick=()=>{loc.hidden=true;resetAll()}}},0)}}
@@ -3666,7 +3666,7 @@ function run(kind,after){close();S[KEY[kind]]=S[KEY[kind]]||{};try{if(typeof are
  draw()}
 window.__qlen=Object.assign(window.__qlen||{},{draw:STEPS.draw.length,ink:STEPS.ink.length});window.drawQuiz=after=>run('draw',after);window.inkQuiz=after=>run('ink',after);
 /* ----- friends: offer both quizzes right after the setup finishes ----- */
-{let had=false,busy=false;new MutationObserver(()=>{const now=!!document.getElementById('setup');if(had&&!now&&!busy&&window.INK_FRIEND&&typeof S!=='undefined'&&S.prof&&!S.dqSeen){busy=true;S.dqSeen=1;window.__skipAll=false;window.__introFlow=true;try{save()}catch(_){}try{window.__qsync&&window.__qsync()}catch(_){}setTimeout(()=>{try{window.__skipAll=false;window.__introFlow=true;S.introChain=1;try{save()}catch(_){}if(window.__qon('mind')&&!S.mquizDone&&!S.mfocus&&typeof mindCheck==='function')mindCheck();else window.introAfterMind()}catch(e){window.__introFlow=false}busy=false},0)}had=now}).observe(document.body,{childList:true})}
+{let had=false,busy=false;new MutationObserver(()=>{const now=!!document.getElementById('setup');if(had&&!now&&!busy&&window.INK_FRIEND&&typeof S!=='undefined'&&S.prof&&!S.dqSeen){busy=true;S.dqSeen=1;window.__skipAll=false;window.__introFlow=true;try{save()}catch(_){}try{window.__qsync&&window.__qsync()}catch(_){}setTimeout(()=>{try{window.__skipAll=false;window.__introFlow=true;S.introChain=1;S.tabSeen={};try{save()}catch(_){}if(window.labIntro){window.labIntro(()=>{window.__introFlow=false;S.introChain=0;try{save()}catch(_){}try{location.hash='home'}catch(_){}})}else if(window.__qon('mind')&&!S.mquizDone&&!S.mfocus&&typeof mindCheck==='function')mindCheck();else window.introAfterMind()}catch(e){window.__introFlow=false}busy=false},0)}had=now}).observe(document.body,{childList:true})}
 /* ----- sticky "My path" bars ----- */
 const TIPH={prop:'Measure before you draw: hold a pencil at arm\u2019s length and compare lengths and angles.',shade:'Squint to see three to five big tone shapes before any detail.',persp:'Find the horizon line first, every time.',faces:'Start with the ball and side planes, then place features on guide lines.',hands:'Draw hands as boxes and wedges before fingers.',comp:'Do three small thumbnails before the final drawing.',color:'While learning, limit yourself to three colors plus black and white.',start:'Follow the path in order, one step at a time.'};
 const TIPL={short:'You like quick wins: do one step, then stop. Stopping on a win keeps the habit.',deep:'You like long sessions: pick one chapter and stay with it, with a break every 25 minutes.',copy:'You learn by copying: use master studies and your reference library for each step.',free:'You like free exploring: do the step first, then play with it for five minutes.'};
@@ -3855,49 +3855,74 @@ honey:["..#w#w#w#...","..#######...","..#wwwwww#..",".#wwwwwwww#.",".#ww#ww#ww#.
 sloane:["..#w#w#w#...","..#######...","..#mmmmmm#..",".#mmmmmmmm#.",".#mm####mm#.",".#mllllllm#.",".#ml#ll#lm#.",".#mllllllm#.",".#mm#ll#mm#.","..#mmllmm#..","...######...","..#mm##mm#..",".#mmmmmmmm#.",".#m#mmmm#m#.","..#mmmmmm#..",".#mmmmmmmm#.","#mmmmmmmmmm#","#mmmmmmmmmm#",".#m#..#m#...",".###..###..."],
 lance:["..#######...",".#########..",".##llllll##.","..#l#ll#l#..","..#llllll#..","..#ll##ll#..","...#llll#...","....####....","..#########.",".#w#######w#",".#.#w###w#.#",".#.#######.#","...##mm##...","...#m##m#...","...#m##m#...","...#m##m#...","...#m##m#...","...#m##m#...","..###..###.."],
 ravenna:["..########..",".##########.",".##wwwwww##.",".#w#w##w#w#.",".#wwwwwwww#.",".#ww#ww#ww#.",".##w####w##.","..#wwwwww#..","..########..",".#.#mmmm#.#.",".#.#mmmm#.#.",".#.#mmmm#.#.","..#mmmmmm#..","..#mmmmmm#..",".#mmmmmmmm#.",".#mmmmmmmm#.","#mmmmmmmmmm#","#mmmmmmmmmm#","############","..##....##..",".####..####."],
-pixie:["#...####...#","##.######.##","##.#wwww#.##","##.#wwww#.##","#..#w##w#..#","...#wwww#...","...#w##w#...","..##wwww##..","..########..","...#mmmm#...","..#mmmmmm#..",".#m#mmmm#m#.",".#m#mmmm#m#.","..#mmmmmm#..",".#mmmmmmmm#.","#mmmmmmmmmm#","############","..#w#..#w#..","..#w#..#w#..",".###....###.","####....####"]
+pixie:["#...####...#","##.######.##","##.#wwww#.##","##.#wwww#.##","#..#w##w#..#","...#wwww#...","...#w##w#...","..##wwww##..","..########..","...#mmmm#...","..#mmmmmm#..",".#m#mmmm#m#.",".#m#mmmm#m#.","..#mmmmmm#..",".#mmmmmmmm#.","#mmmmmmmmmm#","############","..#w#..#w#..","..#w#..#w#..",".###....###.","####....####"],
+westone:["...####...","..######..",".########.","..#llll#..","..#l##l#..","..#llll#..","...#ll#...","...####...","..#wwww#..",".#mm##mm#.","#mmm##mmm#","#mmm##mmm#","#mwm##mmm#","#mmm##mmm#",".#mmmmmm#.","..##..##..",".###..###."],
+dubai:["...########...","..##########..",".############.",".##mmmmmmmm##.",".##m#mmmm#m##.",".##mmmmmmmm##.","..##mm##mm##..","...##mmmm##...","....######....","..##llllll##..",".#llllllllll#.","#llllllllllll#","#llllllllllll#","#lllwwwwwwlll#","#llllllllllll#","#llllllllllll#",".#llllllllll#.","..##########..","...##....##...","..###....###.."],
+francon:["...#####...","..#######..","..#mmmmm#..","..#m#m#m#..","..#mmmmm#..","..#m###m#..","...#####...","....###....",".#########.","#####l#####","#####l#####","#.#######.#","#.#######.#","#.#######.#","#m#######m#","...#l#l#...","...##.##...","...##.##...","...##.##...","...##.##...","...##.##...","...##.##...","...##.##...","..###.###..","..###.###.."],
+papi:["...####...","..######..",".########.","..#mmmm#..","..#m##m#..","..#mmmm#..","..#m##m#..","...####...","..#llll#..",".#llwwll#.","#llllllll#","#llllllll#",".#llllll#.","..##..##..",".###..###."],
+kai:["...######...","..########..","..#mmmmmm#..","..#llllll#..","..#l#ll#l#..","..#llllll#..","..#ll##ll#..","...#llll#...","....####....","..########..",".#wwwwwwww#.","#wwmmmmmmww#","#w#wwwwww#w#","#l#wwwwww#l#",".#wwwwwwww#.","..########..","..#mm##mm#..","..#mm##mm#..","..#l#..#l#..",".###....###."]
 };
 const L=(a)=>a;
 const CW={
-vesper:{n:'Vesper',hrs:[11,19],ent:['bats','mist','drop'],ext:['bats','mist','cape'],idle:'',stay:[40,90],
+vesper:{n:'Reynosferatu',hrs:[11,19],ent:['bats','mist','drop'],ext:['bats','mist','cape'],idle:'',stay:[40,90],
  hi:['Good afternoon. Do mind the shadow.','Ah. The shop. Still standing.','Pardon me. I am very tall and the doorway is not.'],
  ln:['I have watched tattoo trends for four hundred years. Sailor Jerry was a fad. I said so at the time.','Do not mind the ceiling. I simply prefer to be near it.','Someone moved the blackout curtains. I am not saying who. I am saying I noticed.','I would love a tattoo, but it never takes. Heals right up. Tragic.','The sun is merely a rumour, and I intend to keep it that way.','Do you keep garlic bread in the break room? Asking for no reason at all.','These boots were fashionable in 1790. They have come back around twice.','Your sterilizing is immaculate. I would know. I am a connoisseur of hygiene.','I do not bite coworkers. It is in the handbook. Page nine.','Duck, please. I have to get through this door and I am extremely tall.'],
  bye:['I must return to the dusk. Ta.','Until later. Or earlier. Time is flexible.','Do not wait up.'],poke:'You poke a vampire. Bold. He allows it.'},
-duke:{n:'Duke',ent:['walk','smoke','door'],ext:['smoke','stomp','poof'],idle:'cig',stay:[26,40],
+duke:{n:'Uncle Grandpa',ent:['walk','smoke','door'],ext:['smoke','stomp','poof'],idle:'cig',stay:[26,40],
  hi:['Ugh. Morning. Or whatever this is.','Back. Missed me? Didn\u2019t think so.','Who moved my stool.'],
  ln:['Kids today and their digital art. Ink belongs on skin, not a tablet.','The amp in the break room is busted again. Nobody fixes anything around here.','My knees hurt, my ears ring, and somebody ate my lunch.','This coffee tastes like regret. And I would know regret.','Back in my day we got tattooed with a sewing needle and bad decisions.','Who turned the music down? That is not music, that is wallpaper.','Twelve hours on my feet. Twelve! And it is only lunch.','Nobody respects a good power chord anymore.'],
  bye:['That\u2019s it. I\u2019m going out for a smoke.','Need a smoke. Don\u2019t touch my stool.','Gonna go stand outside and be disappointed. Back in a bit.'],poke:'He glares at you. Then at the sky. Then lights up.'},
-eddie:{n:'Eddie',ent:['walk','skid','pop'],ext:['walk','donut','poof'],idle:'steam',stay:[35,80],
+eddie:{n:'Jerric',ent:['walk','skid','pop'],ext:['walk','donut','poof'],idle:'steam',stay:[35,80],
  hi:['Wicked early for this, huh? Got my coffee, I\u2019m good.','Mornin\u2019. Don\u2019t touch the donut.','Yah, hey. How ya doin\u2019?'],
  ln:['I\u2019m gonna need ya to pahk the cah somewhere that\u2019s not my spot.','This donut is the best thing that\u2019s happened to me all week. Don\u2019t touch it.','Ya kiddin\u2019 me? It\u2019s wicked cold in here.','My cousin Kevin does tattoos. Terrible. Spelled Boston with an a. Bostan. Wicked bad.','Hey, can ya grab me a napkin? Not that one. The good one.','Sox game last night. Don\u2019t ask. I\u2019m still not talkin\u2019 about it.','Ya want half? Nah, I\u2019m kiddin\u2019. Get your own.','Best water in the cit-ay comes outta the bubbler down the hall. Wicked good.'],
  bye:['Alright, I\u2019m outta here. Pahk it, folks.','Gotta bounce. Wicked busy day.','See ya later, kid. Keep the donut.'],poke:'Hey, hey, watch the coffee! Ya wanna wear it?'},
-skid:{n:'Skid',ent:['skid','drop','pop'],ext:['bounce','spin','skid'],idle:'',stay:[35,80],
+skid:{n:'Menace',ent:['skid','drop','pop'],ext:['bounce','spin','skid'],idle:'',stay:[35,80],
  hi:['Dude! Okay. Okay. Listen. Tattoo idea.','Yo. I had a dream about a flash sheet. It was beautiful.'],
  ln:['Ever seen a full back piece of a swarm of moths? Wild.','I want a skeleton hand holding a slice of pizza. Right on my shin. Tell me that\u2019s not art.','Okay, idea: a snake eating its own tail but the snake wears sunglasses.','Cover-up with lightning bolts over everything. Total chaos. I\u2019m in.','I\u2019m saving up for a spiderweb elbow. Then a throat piece. Then maybe my other elbow.','Black and grey roses? Classic. Neon flames? Better. Both? Revolutionary.','Someone make a flash sheet of tiny skulls. I would get every single one.','A tattoo of a tattoo machine tattooing a smaller tattoo machine. Think about it.','Blackwork sleeve, then a pop of red. Just one. Like a heartbeat.'],
  bye:['Gotta bounce. There\u2019s a mosh pit in my head.','Later! Draw something sick.'],poke:'Dude. Dude. Easy on the hair. It took years.'},
-honey:{n:'Honey',ent:['twirl','pop','skip'],ext:['twirl','skip','hearts'],idle:'twinkle',stay:[35,80],
+honey:{n:'Charisma',ent:['twirl','pop','skip'],ext:['twirl','skip','hearts'],idle:'twinkle',stay:[35,80],
  hi:['Hi hi hi! Did you eat? You should eat!','Oh! You\u2019re here! I brought snacks!'],
  ln:['Your pet is the cutest. Don\u2019t tell the others. They are all cute, but yours is cutest.','Tag, you\u2019re it! No? Okay, I\u2019ll be it!','I made you a tiny crown out of a paperclip. You\u2019re royalty now. Congratulations!','Whoever you are, you\u2019re doing great. Yes, you. The one reading this.','Have you had water today? Drink some! I\u2019ll wait!','I think the plants like it when I sing. They haven\u2019t said otherwise.'],
  bye:['Bye bye! Love you! Drink water!','I\u2019ll be right back! Don\u2019t have too much fun without me!'],poke:'Hee! That tickles! Do it again!'},
-sloane:{n:'Sloane',ent:['walk','fade','twirl'],ext:['walk','spin','poof'],idle:'',stay:[35,80],
+sloane:{n:'Pepper',ent:['walk','fade','twirl'],ext:['walk','spin','poof'],idle:'',stay:[35,80],
  hi:['Oh. You\u2019re here. Great. Love that for us.','Don\u2019t talk to me until I\u2019ve had a reason to.'],
  ln:['I\u2019m not saying the shop is messy. I\u2019m saying the dust has earned a crown too.','My sister would like me to say hello. Hello. There. Done.','That tattoo? Bold. Bold is what we say when we mean no.','Don\u2019t look at me like that. Crowns are earned. Mine just came pre-earned.','Sure, I\u2019m listening. I\u2019m just listening somewhere else.','If sarcasm were a trade, I\u2019d be licensed.'],
  bye:['I\u2019m leaving. Try to survive.','Bye. Or whatever the opposite of \u201cstay\u201d is.'],poke:'Touch the crown and lose the hand. Kidding. Probably.'},
-lance:{n:'Lance',ent:['strut','spot','twirl'],ext:['strut','spin','hearts'],idle:'twinkle',stay:[35,80],
+lance:{n:'L.B. Jake',ent:['strut','spot','twirl'],ext:['strut','spin','hearts'],idle:'twinkle',stay:[35,80],
  hi:['Darling. I have arrived. You may applaud.','Is it me, or did the lighting just improve?'],
  ln:['I walked in and the room rearranged itself. I\u2019m not saying it was me. It was me.','Don\u2019t stare at the walk. It\u2019s rude. Stare tastefully.','Everyone asks about my reputation. I just say it precedes me. Down the hall. Around the corner.','Is this outfit too much? It\u2019s exactly enough, but I like to ask.','A tiny crown tattooed on the hip bone? Tasteful. Dramatic. Me.','Please admire my posture. I\u2019ve worked on it. It\u2019s mostly attitude.','I do not do quiet entrances. The door and I have an understanding.'],
  bye:['Ta-ta, darlings. Try not to miss me too loudly.','Exit, stage left. Gorgeously.'],poke:'Careful, honey. This shirt is dry-clean-only and so is my patience.'},
-ravenna:{n:'Ravenna',ent:['mist','fade','bats'],ext:['fade','mist','spin'],idle:'',stay:[35,80],
+ravenna:{n:'Yaz',ent:['mist','fade','bats'],ext:['fade','mist','spin'],idle:'',stay:[35,80],
  hi:['Mornings are a social construct. I attend under protest.','Hello. It is gray. Finally.'],
  ln:['I painted the break room black in my mind. It looks better.','Bats are just birds with better taste.','I wrote a poem about the stapler. It is tragic.','Do candles count as lighting? Asking for the aesthetic.','The best part of the day is the part that feels like the end of it.','I would like my coffee the way I like my mood. Bottomless. Dark.'],
  bye:['Back to the shadows. They miss me.','I vanish now. Dramatically.'],poke:'Please. Do not touch the veil. It has seen things.'},
-pixie:{n:'Pixie',ent:['bounce','spiral','pop'],ext:['bounce','spiral','sparkle'],idle:'twinkle',stay:[35,80],
+pixie:{n:'Linn',ent:['bounce','spiral','pop'],ext:['bounce','spiral','sparkle'],idle:'twinkle',stay:[35,80],
  hi:['Hiiii! It\u2019s a spooky good day!','Ooh, you\u2019re here! The vibes just got spikier!'],
  ln:['Everything is better with spikes. And glitter. Spiky glitter.','I named my platform boots. The left one is Regret. The right one is Also Regret.','Black cats are good luck. I have eleven. I\u2019m extremely lucky.','Ooh, a spiderweb tattoo! Can the spider wear a tiny bow?','Who wants lunch at the graveyard? It\u2019s quiet. Nobody judges.','I dyed my hair a color called Haunted Lilac. It\u2019s not a color. It\u2019s a lifestyle.'],
- bye:['Bye bye! Stay spooky!','Gotta go sparkle somewhere else!'],poke:'Eek! Ha! Again!'}
+ bye:['Bye bye! Stay spooky!','Gotta go sparkle somewhere else!'],poke:'Eek! Ha! Again!'},
+kai:{n:'Kai',ent:['skid','bounce','pop'],ext:['bounce','skid','spin'],idle:'',stay:[35,80],
+ hi:['Hey. Was I late? Time is weird today.','Oh, hey. Good vibes in here.'],
+ ln:['Caught the sunrise this morning. Ten out of ten.','Does anyone else hear a hum? No? Just me. Cool.','I lost my keys. Then I found them in my hand. Classic.','Everything works out. Or it doesn\u2019t and we nap.','I like this place. It feels like a Sunday.'],
+ bye:['Catch you on the flip side.','Gonna go see what the day is up to.'],poke:'Whoa. Easy. Good vibes only.'},
+westone:{n:'Westone',ent:['strut','spot','fade'],ext:['strut','fade','poof'],idle:'',stay:[35,80],
+ hi:['Good day. I trust the premises are in order.','Ah. Punctual, as always.'],
+ ln:['I pressed this suit twice this morning. It was worth it.','One does not wear a wrinkled collar. One simply does not.','Small in stature. Large in standards.','Is that a stain? Please tell me that is not a stain.','A pocket square is a statement. Mine says \u201cgood morning.\u201d'],
+ bye:['I must be going. I have an appointment with excellence.','Good day to you.'],poke:'Mind the lapel. It is bespoke.'},
+dubai:{n:'Dubai',ent:['walk','twirl','pop'],ext:['walk','twirl','hearts'],idle:'twinkle',stay:[35,80],
+ hi:['Well, look who showed up. Perfect timing.','Hey, you. Have you eaten? Drink some water too.'],
+ ln:['I walk in, the room gets better. That\u2019s just math.','You\u2019re doing better than you think. I checked.','I brought snacks. Do not argue with me about the snacks.','That design? Clean. Really clean. Don\u2019t let anybody tell you different.','Rest is productive. I said what I said.'],
+ bye:['Alright, I\u2019m heading out. Be kind to yourself.','Go get \u2019em. I\u2019ll be cheering from over here.'],poke:'Hands to yourself, sweetheart. Compliments are free, though.'},
+francon:{n:'Franconia',ent:['walk','drop','door'],ext:['walk','stomp','poof'],idle:'',stay:[35,80],
+ hi:['Hey.','Morning. Watch your head. Not yours. Mine.'],
+ ln:['I\u2019m tall. Yes. The weather up here is fine.','I can see the top of the cabinet. It\u2019s dusty.','Someone asked me to grab something from the high shelf. It was my whole day.','Doorframes and I are in a long feud.','I don\u2019t say much. I just see everything.'],
+ bye:['Heading out. Mind the ceiling fan.','See you.'],poke:'I felt that. Eventually. It took a second to reach me.'},
+papi:{n:'Papi Culocito',ent:['bounce','pop','spiral'],ext:['bounce','spiral','sparkle'],idle:'twinkle',stay:[35,80],
+ hi:['Ayy! Look who showed up!','Papi is in the building!'],
+ ln:['Small but mighty. That\u2019s the whole brand.','Best seat in the house. Nobody can see me from the back.','Tell your monster Papi says hi.','I may be short but my energy is six feet tall.','Everybody needs a hype man. I volunteer.'],
+ bye:['Okay, okay, Papi out!','Gotta bounce. Stay awesome!'],poke:'Ay! Watch it! Papi is ticklish!'}
 };
 const PAIRS=[
- {a:'honey',b:'sloane',ln:[[0,'Sloane! Smile! The customers are here!'],[1,'They can see my face. That is the smile.'],[0,'I\u2019m going to give everyone a high five!'],[1,'Please don\u2019t.'],[0,'She loves it really!'],[1,'I tolerate it. Strongly.'],[0,'Wanna share a donut?'],[1,'We have never shared anything.'],[0,'That\u2019s why it\u2019ll be special!']]},
+ {a:'honey',b:'sloane',ln:[[0,'Pepper! Smile! The customers are here!'],[1,'They can see my face. That is the smile.'],[0,'I\u2019m going to give everyone a high five!'],[1,'Please don\u2019t.'],[0,'She loves it really!'],[1,'I tolerate it. Strongly.'],[0,'Wanna share a donut?'],[1,'We have never shared anything.'],[0,'That\u2019s why it\u2019ll be special!']]},
  {a:'ravenna',b:'pixie',ln:[[0,'The sky is gray. Finally, a day that gets me.'],[1,'It\u2019s glittery gray! Gray with feelings!'],[0,'No.'],[1,'Yes!'],[0,'Did you bring the candles?'],[1,'I brought the candles AND the glitter candles!'],[0,'I only asked for the first kind.'],[1,'Everyone asks for the first kind and then wants the second kind!']]}
 ];
 const ANI={
@@ -3992,7 +4017,7 @@ window.__cowSvg=function(RW,RH,FY){
  return out.join('')};
 function cwPhase(c,now){now=now||Date.now();const el=now-c.t0;if(el<0)return{p:'in',el:0};if(el<IN)return{p:'in',el};if(el<IN+c.stay)return{p:'stay',el:el-IN};if(el<IN+c.stay+OUT)return{p:'out',el:el-IN-c.stay};return{p:'gone',el}}
 const redraw=()=>{try{window.__drawRoom&&window.__drawRoom()}catch(_){}};
-function quiet(){try{if(window.__introLock||window.__introFlow)return false;if(document.querySelector('.toast,#trpop,#anpop,.mailpop,#pkpop,.lb.pop,#bodyq,#mchk,#petpick,#setup,#boot,#introcover,#rstbox,.sheet.open'))return false;if(Date.now()-(window.__nlast||0)<4000)return false;return true}catch(e){return false}}
+function quiet(){try{if(window.__introLock||window.__introFlow)return false;if(document.querySelector('.toast,#trpop,#anpop,.mailpop,#pkpop,.lb.pop,#bodyq,#mchk,#petpick,#setup,#boot,#introcover,#labintro,#secintro,#rstbox,.sheet.open'))return false;if(Date.now()-(window.__nlast||0)<4000)return false;return true}catch(e){return false}}
 function hideSay(){const b=document.getElementById('cwsay');if(b)b.remove();say=null}
 function showSay(idx,name,text,life){hideSay();const b=document.createElement('div');b.id='cwsay';b.setAttribute('role','status');b.append(Object.assign(document.createElement('b'),{textContent:name}),document.createTextNode(text));b.onclick=hideSay;document.body.append(b);say={idx,until:Date.now()+(life||Math.min(9000,3500+text.length*55))};place()}
 function place(){const b=document.getElementById('cwsay');if(!b||!say)return;const g=document.getElementById('cow'+say.idx);if(!g){hideSay();return}const r=g.getBoundingClientRect();if(!r.width){return}const bw=b.offsetWidth,bh=b.offsetHeight;let left=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2));let top=r.top-bh-14;if(top<8)top=8;b.style.left=left+'px';b.style.top=top+'px';b.style.setProperty('--tail',Math.max(12,Math.min(bw-24,r.left+r.width/2-left-6))+'px')}
@@ -4014,15 +4039,15 @@ function tickCw(){try{
  if(CWS){const ph=cwPhase(CWS,now);
   if(ph.p==='gone'){try{if(CWS.ids[0]==='duke')tick('dukeout')}catch(_){}hideSay();CWS=null;nextAt=now+rnd(7000,32000);redraw();return}
   const sig=ph.p;if(sig!==lastSig){lastSig=sig;redraw();if(sig==='in'||sig==='stay'||sig==='out'){}}
-  if(ph.p==='stay'&&now>=CWS.nextSay&&quiet()&&!document.hidden){const [wh,t]=(CWS.said.length===0&&!CWS.pair&&Math.random()<.7)?[0,pick(CW[CWS.ids[0]].hi)]:nextLine();CWS.said.length||CWS.said.push(-1);speak(wh,t);CWS.nextSay=now+rnd(9000,15000)}
-  if(ph.p==='out'&&!CWS.sbye&&!CWS.pair){CWS.sbye=true;if(quiet())speak(0,pick(CW[CWS.ids[0]].bye))}
+  if(ph.p==='stay'&&now>=CWS.nextSay&&quiet()&&!document.hidden){if(CWS.pair){if(CWS.pi<2){const [wh,t]=nextLine();speak(wh,t);CWS.nextSay=now+rnd(11000,16000)}else CWS.nextSay=Infinity}else{if(!CWS.said.length&&Math.random()<.5)speak(0,pick(CW[CWS.ids[0]].hi));CWS.said.push(-1);CWS.nextSay=Infinity}}
+  if(ph.p==='out'&&!CWS.sbye&&!CWS.pair){CWS.sbye=true;if(quiet()&&(CWS.ids[0]==='duke'||Math.random()<.4))speak(0,pick(CW[CWS.ids[0]].bye))}
   return}
  if(!document.hidden&&!window.__introLock&&now>=nextAt){if(!nextAt){nextAt=now+rnd(4000,12000);return}spawn()}
 }catch(e){}}
 window.__cwTick=tickCw;window.__cwSet=(ids,el,ent,ext,stay)=>{CWS={ids,pair:null,pi:0,t0:Date.now()-el,stay:stay||60000,ent:ids.map((_,i)=>(ent&&ent[i])||CW[ids[i]].ent[0]),ext:ids.map((_,i)=>(ext&&ext[i])||CW[ids[i]].ext[0]),nextSay:Date.now()+1e9,sbye:true,said:[]};redraw()};window.__cwSay=(i,t)=>{if(CWS)showSay(i,CW[CWS.ids[i]].n,t||CW[CWS.ids[i]].ln[0])};
 setInterval(tickCw,800);setTimeout(()=>{nextAt=Date.now()+rnd(3000,9000)},1000);
-document.addEventListener('click',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('cowhit')||!CWS)return;const i=+t.dataset.i,id=CWS.ids[i];if(!id)return;const now=Date.now();if(now-lastTapAt<700)return;lastTapAt=now;try{tick('cwtap');tick('cwtap:'+id);try{chime([392+(i*60)])}catch(_){}}catch(_){}
- const n=tcN('cwtap:'+id);if(!quiet())return;const c=CW[id];const secret=(n===10||n===25)?c.poke:null;showSay(i,c.n,secret||pick(c.ln))},true);
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('cowhit')||!CWS)return;const i=+t.dataset.i,id=CWS.ids[i];if(!id)return;const now=Date.now();if(now-lastTapAt<700)return;lastTapAt=now;const qq=quiet();try{tick('cwtap');tick('cwtap:'+id);try{chime([392+(i*60)])}catch(_){}}catch(_){}
+ const n=tcN('cwtap:'+id);if(!qq)return;const c=CW[id];const secret=(n===10||n===25)?c.poke:null;showSay(i,c.n,secret||pick(c.ln))},true);
 })();
 
 /* ===== sky outside the window: weather, UFOs, rare blasts ===== */
@@ -4107,13 +4132,13 @@ document.addEventListener('click',e=>{const t=e.target;if(!t)return;
 const T=[
 {id:'cw1',n:'Day Shift',d:'Met your first coworker.',h:'Somebody else works here.',c:()=>tsN('cw')>=1},
 {id:'cw5',n:'Break Room Regular',d:'Met 5 different coworkers.',h:'Keep an eye on who stops by.',c:()=>tsN('cw')>=5},
-{id:'cw9',n:'Full Staff',d:'Met all 9 coworkers.',h:'One only works afternoons.',c:()=>tsN('cw')>=9},
+{id:'cw9',n:'Full Staff',d:'Met all 14 coworkers.',h:'One only works afternoons.',c:()=>tsN('cw')>=14},
 {id:'cwtap25',n:'Water Cooler Talk',d:'Chatted with coworkers 25 times.',h:'Tap a coworker. Then tap again.',c:()=>tcN('cwtap')>=25},
 {id:'sisters',n:'Royal Pair',d:'Saw the crowned sisters together.',h:'They do not always come alone.',c:()=>tcN('sisters')>=1},
-{id:'vamp10',n:'Fang Club',d:'Chatted with the tall vampire 10 times.',h:'He only works afternoons.',c:()=>tcN('cwtap:vesper')>=10},
-{id:'dukes5',n:'Smoke Break',d:'Watched Duke head out for a smoke 5 times.',h:'He always has something to complain about.',c:()=>tcN('dukeout')>=5},
-{id:'eddie5',n:'Half a Donut',d:'Talked to Eddie 5 times.',h:'He might share. Might.',c:()=>tcN('cwtap:eddie')>=5},
-{id:'skid10',n:'Mosh Pit',d:'Talked to Skid 10 times.',h:'He has opinions about flash.',c:()=>tcN('cwtap:skid')>=10},
+{id:'vamp10',n:'Fang Club',d:'Chatted with Reynosferatu 10 times.',h:'He only works afternoons.',c:()=>tcN('cwtap:vesper')>=10},
+{id:'dukes5',n:'Smoke Break',d:'Watched Uncle Grandpa head out for a smoke 5 times.',h:'He always has something to complain about.',c:()=>tcN('dukeout')>=5},
+{id:'eddie5',n:'Half a Donut',d:'Talked to Jerric 5 times.',h:'He might share. Might.',c:()=>tcN('cwtap:eddie')>=5},
+{id:'skid10',n:'Mosh Pit',d:'Talked to Menace 10 times.',h:'He has opinions about flash.',c:()=>tcN('cwtap:skid')>=10},
 {id:'rainb',n:'Chasing Rainbows',d:'Tapped a rainbow outside the window.',h:'Weather has moods. Be patient.',c:()=>tcN('rbtap')>=1},
 {id:'storm3',n:'Storm Watcher',d:'Saw 3 thunderstorms from the window.',h:'Wait for the lightning.',c:()=>tcN('sky:storm')>=3},
 {id:'wish',n:'Make a Wish',d:'Tapped a shooting star.',h:'Watch the window at night.',c:()=>tcN('wish')>=1},
@@ -4147,6 +4172,124 @@ const C=[
 {id:'eotm',n:'Employee of the month',s:'wall',t:'cw9',r:3,w:(c)=>{const x=c.RW*.06,y=c.wy+c.wh+26,w=46,h=58;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${CL}" stroke="${CI}" stroke-width="3"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="26" fill="${CM}" stroke="${CI}" stroke-width="2"/><circle cx="${x+w/2}" cy="${y+14}" r="5" fill="${CL}" stroke="${CI}" stroke-width="2"/><rect x="${x+w/2-8}" y="${y+21}" width="16" height="9" fill="${CL}" stroke="${CI}" stroke-width="2"/><path d="M${x+w/2-9} ${y+38}l9 -4 9 4v3h-18z" fill="${CW}" stroke="${CI}" stroke-width="2"/><rect x="${x+8}" y="${y+46}" width="${w-16}" height="3" fill="${CI}"/>`}}
 ];
 try{C.forEach(c=>{if(!COSBY[c.id]){COS.push(c);COSBY[c.id]=c}})}catch(e){}
+})();
+
+/* ===== lab intro and first-open section cards ===== */
+(function(){
+const INK='#17220f',MID='#6f8656',LT='#d6e4bd',WH='#f2f8e4',BG='#a9bc8f',CARD='#bccca2';
+const BODY=["...######...","..#mmmmmm#..",".#mmllllmm#.",".#mllllllm#.",".#l#w##w#l#.",".#llllllll#.","..#l#mm#l#..","...#llll#...","....####....","..########..",".#wwww#wwww#","#wwwwwwwwwww","#wwmwwwwwwww","#wmmwwwwwwww","#wwwwwwwwwww",".#wwwwwwww#.",".#wwwwwwww#."];
+const LEGA=["..###..###..","..###..###..",".####..####."],LEGB=["...###.###..","...###.###..","..####.####."];
+const spr=rows=>{const C={'#':INK,m:MID,l:LT,w:WH};let o='';rows.forEach((r,y)=>{for(let x=0;x<r.length;){const c=r[x];if(c==='.'){x++;continue}let n=1;while(r[x+n]===c)n++;o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${C[c]}"/>`;x+=n}});return o};
+const manSvg=f=>`<svg viewBox="0 0 12 20" shape-rendering="crispEdges" aria-hidden="true">${spr(BODY.concat(f?LEGB:LEGA))}</svg>`;
+const rmOn=()=>document.documentElement.classList.contains('rm');
+const secOK=k=>{try{if(typeof areaOn==='function'&&!areaOn(k))return false}catch(_){}try{if(typeof secOn==='function'&&!secOn(k))return false}catch(_){}return true};
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+{const st=document.createElement('style');st.id='labcss';st.textContent=`
+#labintro,#secintro{position:fixed;inset:0;z-index:9100;background:${BG};color:${INK};display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;user-select:none}
+#labintro .lbvp{position:relative;width:min(100%,calc((100dvh - 190px)*.889));max-width:480px;margin:calc(52px + env(safe-area-inset-top,0px)) auto auto;aspect-ratio:64/72;overflow:hidden;flex:0 0 auto;border:4px solid ${INK};box-sizing:border-box}#labintro .lbsc{position:absolute;left:0;top:0;width:200%;aspect-ratio:128/72;will-change:transform}
+#labintro .lbsc>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labintro .lbmv{position:absolute;top:58.3%;width:9.4%;left:-12%}
+#labintro .lbmv svg{width:100%;display:block}
+#labintro .lbmv.talk svg{animation:lbT .5s steps(2) infinite}
+@keyframes lbT{50%{transform:translateY(-3%)}}
+@keyframes lbB{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lbL{50%{opacity:.25}}
+#labintro .bub{animation:lbB 2.4s linear infinite}
+#labintro .lbl{animation:lbL 1.2s steps(2) infinite}
+#labintro .lbbox{position:absolute;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));min-height:104px;box-sizing:border-box;border:4px solid ${INK};background:${WH};padding:16px 12px 26px;font:15px/1.4 system-ui,sans-serif;text-align:left;color:${INK};cursor:pointer;border-radius:0;width:auto}
+#labintro .lbnm{position:absolute;left:8px;top:-14px;background:${INK};color:${WH};font:700 11px system-ui,sans-serif;letter-spacing:1px;padding:3px 8px}
+#labintro .lbnx{position:absolute;right:10px;bottom:6px;font-size:13px}
+#labintro .lbnx.on{animation:lbL .8s steps(2) infinite}
+#labintro .lbpg{position:absolute;left:12px;bottom:6px;font:11px system-ui,sans-serif;opacity:.7}
+#labintro .lbsk{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;min-width:48px;min-height:44px;background:${WH};color:${INK};border:3px solid ${INK};font:700 13px system-ui,sans-serif;padding:0 10px;border-radius:0;display:flex;align-items:center;gap:4px;cursor:pointer}
+#labintro .sr,#secintro .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#secintro{align-items:center;justify-content:center;padding:16px;overflow:auto}
+#secintro .sbx{width:100%;max-width:440px;box-sizing:border-box;background:${CARD};border:4px solid ${INK};padding:16px 16px 18px;position:relative;margin:auto}
+#secintro .sbx h2{margin:6px 0 10px;font-size:20px}
+#secintro .sbx p{margin:0 0 10px;font-size:15px;line-height:1.45}
+#secintro .sbx p.q{font-weight:700}
+#secintro .sman{width:44px;float:right;margin:-30px 0 4px 8px;background:${BG};border:3px solid ${INK};padding:3px 4px 0}
+#secintro .sman svg{width:100%;display:block}
+#secintro button.go{width:100%;min-height:48px;font:700 16px system-ui,sans-serif;background:${INK};color:${WH};border:0;border-radius:0;margin-top:4px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#labintro *{animation:none!important}}
+html.rm #labintro *{animation:none!important}
+`;document.head.append(st)}
+const wallSvg=()=>{let s=`<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="48" fill="${CARD}"/><rect y="48" width="128" height="24" fill="${BG}"/><rect y="48" width="128" height="1.5" fill="${INK}"/>`;
+ for(let x=0;x<128;x+=16)s+=`<rect x="${x}" y="0" width=".5" height="48" fill="${MID}" opacity=".5"/>`;for(let y=8;y<48;y+=8)s+=`<rect x="0" y="${y}" width="128" height=".5" fill="${MID}" opacity=".5"/>`;
+ for(let x=0;x<128;x+=16)s+=`<rect x="${x}" y="60" width="8" height="1" fill="${MID}" opacity=".6"/>`;
+ s+=`<rect x="3" y="14" width="12" height="34" fill="${WH}" stroke="${INK}" stroke-width="1.2"/><rect x="5" y="18" width="2" height="2" fill="${INK}"/><rect x="5" y="30" width="8" height="1" fill="${INK}"/>`;
+ s+=`<rect x="22" y="12" width="2.5" height="2.5" fill="${INK}"/><rect x="26" y="12" width="2.5" height="2.5" fill="${MID}"/>`;
+ // shelf with flasks
+ s+=`<rect x="22" y="22" width="30" height="1.5" fill="${INK}"/>`;
+ [[25,15],[33,13],[41,16],[47,14]].forEach(([x,y],i)=>{s+=`<path d="M${x+1.5} ${y}h3v3l2.5 5.5v1.5h-8v-1.5l2.5-5.5z" fill="${i%2?LT:WH}" stroke="${INK}" stroke-width=".8"/><rect class="bub" style="animation-delay:${i*.5}s" x="${x+2.8}" y="${y+5}" width="1" height="1" fill="${INK}"/>`});
+ // machine on right
+ s+=`<rect x="98" y="10" width="26" height="38" fill="${LT}" stroke="${INK}" stroke-width="1.2"/><rect x="101" y="14" width="20" height="12" fill="${WH}" stroke="${INK}" stroke-width="1"/>`;
+ ['DRAW','INK','MIND','BODY','ROUTINE'].forEach((t,i)=>{s+=`<rect x="103" y="${16+i*2}" width="${6+i*2}" height="1" fill="${i%2?MID:INK}"/>`});
+ s+=`<rect x="101" y="30" width="3" height="3" fill="${INK}"/><rect class="lbl" x="107" y="30" width="3" height="3" fill="${INK}"/><rect x="113" y="30" width="3" height="3" fill="${MID}"/><rect x="101" y="37" width="20" height="2" fill="${INK}"/><rect x="101" y="41" width="20" height="2" fill="${MID}"/>`;
+ // bench with dome
+ s+=`<rect x="54" y="44" width="30" height="2.5" fill="${INK}"/><rect x="56" y="46" width="2" height="14" fill="${INK}"/><rect x="80" y="46" width="2" height="14" fill="${INK}"/><rect x="58" y="49" width="22" height="1" fill="${MID}"/>`;
+ s+=`<path d="M60 44a9 9 0 0 1 18 0z" fill="${WH}" stroke="${INK}" stroke-width="1" opacity=".9"/>`;
+ try{s+=`<svg x="63" y="34.5" width="12" height="9.75" viewBox="0 0 16 13"><path d="${px(mkRows(SPR9[0]))}" fill="${INK}"/></svg>`}catch(_){}
+ return s+`</svg>`};
+function labIntro(done,opt){
+ opt=opt||{};if(document.getElementById('labintro'))return;
+ const N=['Draw','Ink','Mind','Body','Routine'].filter(n=>secOK({Draw:'draw',Ink:'ink',Mind:'mind',Body:'gym',Routine:'routine'}[n]));
+ const L=[
+  {x:18,t:"Ah, a new keeper! Welcome to my lab. I'm Professor Inkwell."},
+  {x:44,t:"This is an Inkling, a little monster that lives in your phone. It has moods, needs and a room of its own."},
+  {x:44,t:"You care for it by doing real things. Whatever you finish earns ink and XP, and that feeds it."},
+  {x:44,t:"Visit often. Streaks keep it happy, and a happy Inkling levels up, evolves and unlocks cosmetics. There are secrets hidden in its room, too."},
+  {x:86,t:"See my board? Along the top of the app you'll find "+list(N)+". Each one is a tool that helps you in a different way."},
+  {x:86,t:"No rush. Open any tab whenever you're ready. The first time, I'll explain it and ask a few quick questions."},
+  {x:60,t:opt.pick?"One last thing: choose the monster you'd like to raise. Take good care of it!":"That's everything. Take good care of your Inkling!"}
+ ];
+ const ov=document.createElement('div');ov.id='labintro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Welcome to the lab');
+ const vp=document.createElement('div');vp.className='lbvp';const sc=document.createElement('div');sc.className='lbsc';sc.innerHTML=wallSvg();vp.append(sc);
+ const mv=document.createElement('div');mv.className='lbmv';mv.innerHTML=manSvg(0);sc.append(mv);
+ const box=document.createElement('div');box.className='lbbox';box.setAttribute('role','button');box.tabIndex=0;box.setAttribute('aria-label','Next');
+ const nm=el('div','PROF. INKWELL','lbnm'),tx=el('div','','lbtx'),pg=el('div','','lbpg'),nx=el('div','\u25BC','lbnx'),sr=el('div','','sr');sr.setAttribute('role','status');tx.setAttribute('aria-hidden','true');
+ box.append(nm,tx,pg,nx,sr);
+ const sk=document.createElement('button');sk.type='button';sk.className='lbsk';sk.setAttribute('aria-label','Skip the intro');sk.innerHTML='Skip <span aria-hidden="true">\u25B6\u25B6</span>';
+ ov.append(vp,box,sk);document.body.append(ov);
+ try{window.__lockIntro&&window.__lockIntro()}catch(_){}
+ let i=-1,pos=-12,walking=false,pend=null,wt=null,wi=null,ty=null,full='',f=0,ended=false;
+ const draw=()=>{mv.firstChild.outerHTML;mv.innerHTML=manSvg(f)};
+ const flip=d=>{mv.firstChild.style.transform='scaleX('+d+')'};
+ function endWalk(){clearTimeout(wt);clearInterval(wi);wi=null;walking=false;f=0;const d=mv.firstChild.style.transform;mv.innerHTML=manSvg(0);mv.firstChild.style.transform=d;const c=pend;pend=null;c&&c()}
+ function walk(x,cb){const dist=Math.abs(x-pos),dur=rmOn()?0:Math.max(500,dist*38);const dir=x<pos?-1:1;pend=cb;walking=true;mv.style.transition=dur?'left '+dur+'ms linear':'none';mv.style.left=(x/128*100)+'%';pos=x;sc.style.transition=dur?'transform '+dur+'ms linear':'none';sc.style.transform='translateX(-'+(Math.max(0,Math.min(64,x+6-32))/128*100)+'%)';
+  if(!dur){endWalk();return}
+  const dd=mv.firstChild.style.transform;wi=setInterval(()=>{f^=1;mv.innerHTML=manSvg(f);mv.firstChild.style.transform='scaleX('+dir+')'},180);mv.firstChild.style.transform='scaleX('+dir+')';wt=setTimeout(endWalk,dur+30)}
+ function snap(){mv.style.transition='none';endWalk()}
+ function stopType(){clearInterval(ty);ty=null;mv.classList.remove('talk');nx.classList.add('on')}
+ function say(t){full=t;sr.textContent=t;pg.textContent=(i+1)+' / '+L.length;nx.classList.remove('on');if(rmOn()){tx.textContent=t;stopType();return}
+  let n=0;tx.textContent='';mv.classList.add('talk');clearInterval(ty);ty=setInterval(()=>{n+=1;tx.textContent=t.slice(0,n);if(n>=t.length)stopType()},24)}
+ function finish(){if(ended)return;ended=true;clearInterval(ty);clearInterval(wi);clearTimeout(wt);ov.remove();try{done&&done()}catch(e){}}
+ function next(){if(ended)return;if(walking){snap();return}if(ty){stopType();tx.textContent=full;return}i++;if(i>=L.length){finish();return}const l=L[i];nx.classList.remove('on');tx.textContent='';pg.textContent='';if(Math.abs(l.x-pos)>2)walk(l.x,()=>say(l.t));else say(l.t)}
+ ov.addEventListener('click',e=>{if(e.target.closest('.lbsk'))return;next()});
+ box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();next()}});
+ sk.addEventListener('click',e=>{e.stopPropagation();finish()});
+ setTimeout(()=>{if(!ended)next()},rmOn()?0:500);
+ try{box.focus()}catch(_){}
+}
+window.labIntro=labIntro;
+/* first-open section cards */
+const SEC={
+ draw:{t:'Drawing',a:'A guided path from basic shapes to confident drawing, with short practice sessions and reference tools.',b:'It turns a big skill into small steps you can finish in minutes, so progress shows up even on low-energy days. Every session also earns XP for your Inkling.',q:'Next: a quick quiz about your level and goals, so the path starts in the right place.',run:()=>window.drawQuiz&&window.drawQuiz()},
+ ink:{t:'Tattooing',a:'Your flash book, design critique, studio tools and healing guides in one place.',b:'Get honest feedback on a design, keep your flash organized and keep healing and studio basics close at hand.',q:'Next: a quick quiz about your style and experience, so the tools fit how you work.',run:()=>window.inkQuiz&&window.inkQuiz()},
+ gym:{t:'Body',a:'A guided training path with workout logging, a rest timer and a weekly schedule.',b:'It builds sessions around your days, experience and goal, so you always know what to do next instead of guessing.',q:'Next: a quick quiz about your training days, experience and goal.',run:()=>window.bodyQuiz&&window.bodyQuiz()},
+ mind:{t:'Mind',a:'A calm space for daily check-ins and a library of simple coping and focus tools.',b:'Noticing your mood and what is weighing on you makes patterns visible, and the tools give you something small to try. It is support, not a replacement for a professional. In a crisis, call or text 988 (US) or visit findahelpline.com.',q:'Next: a short check-in about what you want to focus on and what helps.',run:()=>typeof mindCheck==='function'&&mindCheck()},
+ routine:{t:'Routines',a:'Small, repeatable routines for mornings, evenings and the tasks that tend to slip.',b:'Tiny steps with clear check-offs make starting easier, which helps most on busy or easily distracted days.',q:'Next: a quick quiz about when you like to do things, so routines fit your day.',run:()=>window.routineQuiz&&window.routineQuiz()}
+};
+function secOpen(k){const c=SEC[k],ov=document.createElement('div');ov.id='secintro';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',c.t+' introduction');
+ const bx=document.createElement('div');bx.className='sbx';const sm=document.createElement('div');sm.className='sman';sm.innerHTML=manSvg(0).replace('viewBox="0 0 12 20"','viewBox="0 0 12 10"');
+ const go=el('button','Start the quiz','go');go.type='button';
+ bx.append(sm,el('h2','Welcome to '+c.t),el('p',c.a),el('p',c.b),el('p',c.q,'q'),go);ov.append(bx);document.body.append(ov);
+ go.onclick=()=>{try{S.tabSeen[k]=1;save()}catch(_){}ov.remove();try{c.run()}catch(e){}};try{go.focus()}catch(_){}}
+window.__secGate=k=>{try{if(!SEC[k]||typeof S==='undefined')return false;if(!secOK(k))return false;
+ if(!S.tabSeen){S.tabSeen={};if(S.introDone||S.dqSeen||S.mquizDone||S.mfocus||(S.xp||0)>0||(S.pet&&S.pet.name)){Object.keys(SEC).forEach(x=>S.tabSeen[x]=1)}try{save()}catch(_){}}
+ if(S.tabSeen[k])return false;if(window.__introFlow||document.querySelector('#labintro,#secintro,#petpick,#setup,#boot,#introcover,#bodyq,#mchk'))return false;
+ secOpen(k);return true}catch(e){return false}};
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!=='mind'&&SEC[k])setTimeout(()=>window.__secGate(k),150)});
 })();
 
 /* shop panel */
