@@ -4039,8 +4039,9 @@ function speak(idx,line){const id=CWS.ids[idx];showSay(idx,CW[id].n,line)}
 function nextLine(){const c=CWS;if(c.pair){const L=c.pair.ln;const e=L[c.pi%L.length];c.pi++;return[e[0],e[1]]}const i=Math.floor(Math.random()*CW[c.ids[0]].ln.length);let t=CW[c.ids[0]].ln;c.said=c.said||[];let tries=0,j;do{j=Math.floor(Math.random()*t.length);tries++}while(c.said.includes(j)&&tries<12);c.said.push(j);return[0,t[j]]}
 function spawn(){
  const h=new Date().getHours();const avail=Object.keys(CW).filter(id=>!CW[id].hrs||(h>=CW[id].hrs[0]&&h<CW[id].hrs[1]));
- let ids,pair=null;const prs=PAIRS.filter(p=>Math.random()<.5);
- if(prs.length&&Math.random()<.32){pair=pick(prs);ids=[pair.a,pair.b]}else{let id=pick(avail),tries=0;while(id===(window.__cwLast)&&tries<6){id=pick(avail);tries++}ids=[id]}
+ let ids,pair=null;const H=window.__cwHist=window.__cwHist||[];const recent=(n)=>H.slice(-n);const prs=PAIRS.filter(p=>!recent(6).includes(p.a)&&!recent(6).includes(p.b));
+ if(prs.length&&Math.random()<.09){pair=pick(prs);ids=[pair.a,pair.b]}else{const pool=avail.filter(i=>!recent(Math.min(8,Math.max(1,avail.length-3))).includes(i));let id=pick(pool.length?pool:avail);if(PAIRS.some(p=>p.a===id||p.b===id)&&Math.random()<.5)id=pick(pool.length?pool:avail);ids=[id]}
+ ids.forEach(i=>{H.push(i);if(H.length>20)H.shift()});
  window.__cwLast=ids[0];const c=CW[ids[0]];
  CWS={ids,pair:pair?{ln:pair.ln}:null,pi:0,t0:Date.now(),stay:Math.round(rnd(c.stay[0],c.stay[1])*1000),ent:ids.map(i=>pick(CW[i].ent)),ext:ids.map(i=>pick(CW[i].ext)),nextSay:Date.now()+IN+1500,sbye:false,said:[]};
  if(pair)CWS.pair={ln:pair.ln};
@@ -4058,7 +4059,7 @@ function tickCw(){try{
   return}
  if(!document.hidden&&!window.__introLock&&now>=nextAt){if(!nextAt){nextAt=now+rnd(4000,12000);return}spawn()}
 }catch(e){}}
-window.__cwTick=tickCw;window.__cwSet=(ids,el,ent,ext,stay)=>{CWS={ids,pair:null,pi:0,t0:Date.now()-el,stay:stay||60000,ent:ids.map((_,i)=>(ent&&ent[i])||CW[ids[i]].ent[0]),ext:ids.map((_,i)=>(ext&&ext[i])||CW[ids[i]].ext[0]),nextSay:Date.now()+1e9,sbye:true,said:[]};redraw()};window.__cwSay=(i,t)=>{if(CWS)showSay(i,CW[CWS.ids[i]].n,t||CW[CWS.ids[i]].ln[0])};
+window.__cwTick=tickCw;window.__cwSpawn=()=>{spawn();return CWS&&CWS.ids.slice()};window.__cwSet=(ids,el,ent,ext,stay)=>{CWS={ids,pair:null,pi:0,t0:Date.now()-el,stay:stay||60000,ent:ids.map((_,i)=>(ent&&ent[i])||CW[ids[i]].ent[0]),ext:ids.map((_,i)=>(ext&&ext[i])||CW[ids[i]].ext[0]),nextSay:Date.now()+1e9,sbye:true,said:[]};redraw()};window.__cwSay=(i,t)=>{if(CWS)showSay(i,CW[CWS.ids[i]].n,t||CW[CWS.ids[i]].ln[0])};
 setInterval(tickCw,800);setTimeout(()=>{nextAt=Date.now()+rnd(3000,9000)},1000);
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('cowhit')||!CWS)return;const i=+t.dataset.i,id=CWS.ids[i];if(!id)return;const now=Date.now();if(now-lastTapAt<700)return;lastTapAt=now;const qq=quiet();try{tick('cwtap');tick('cwtap:'+id);try{chime([392+(i*60)])}catch(_){}}catch(_){}
  const n=tcN('cwtap:'+id);if(!qq)return;const c=CW[id];const secret=(n===10||n===25)?c.poke:null;showSay(i,c.n,secret||pick(c.ln))},true);
