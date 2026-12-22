@@ -3459,6 +3459,7 @@ const run=()=>{try{S.introDone=1;S.mquizDone=false;S.mfocus=null;S.mdone={};save
 const chk=()=>{try{if(window.INK_FRIEND){drop();return}if(document.getElementById('boot')||typeof S==='undefined'||typeof redoIntro!=='function'||!document.getElementById('walker')||(window.claude&&!loaded&&tries<14)){if(++tries<60)setTimeout(chk,500);else drop();return}
 let fr=false;try{fr=localStorage.getItem('ink_reset')==='1'}catch(e){}
 if(fr){try{localStorage.removeItem('ink_reset')}catch(e){}go();return}
+if(cv&&!S.introDone){go();return}
 if(S.introDone){drop();return}
 const used=(S.xp||0)>0||(S.days&&S.days.length)||(S.wins&&S.wins.length)||S.mquizDone||S.mfocus||(S.pet&&S.pet.name);if(used){S.introDone=1;save();drop();return}
 go()}catch(e){drop()}};setTimeout(chk,300);setTimeout(drop,20000)})();
