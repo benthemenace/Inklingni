@@ -416,7 +416,7 @@ try{if(location.hash!=='#home')history.replaceState(null,'',location.pathname+lo
 window.bootRun=function(force){try{
 if(document.getElementById('boot'))return;
 if(!force&&navigator.webdriver&&!/boot/.test(location.search+location.hash))return;
-const SK='ink'+(()=>{const m=location.pathname.match(/\/(full|lite)\/(?:index\.html)?$/);return m&&/github\.io$/.test(location.hostname)?'_'+m[1]:''})();let S0={};try{if(SK!=='ink'&&!localStorage.getItem(SK)&&localStorage.getItem('ink')){const o=JSON.parse(localStorage.getItem('ink'))||{};o.uid=Math.random().toString(36).slice(2,10);delete o.fb;delete o.hiSent;localStorage.setItem(SK,JSON.stringify(o))}S0=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+let S0={};try{S0=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
 const rm=!!(S0.acc&&S0.acc.rm)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 let seen=false;try{seen=!!localStorage.getItem('inkboot')}catch(e){}
 const wantSound=!!force||(!S0.mute&&(!seen||!!S0.bootAll));
@@ -447,6 +447,7 @@ o.addEventListener('pointerdown',()=>{if(!waiting&&!done&&!wantSound)finish()});
 window.bootRun();
 
 const $=id=>document.getElementById(id);
+const SK='ink'+(()=>{const m=location.pathname.match(/\/(full|lite)\/(?:index\.html)?$/);return m&&/github\.io$/.test(location.hostname)?'_'+m[1]:''})();try{if(SK!=='ink'&&!localStorage.getItem(SK)&&localStorage.getItem('ink')){const o=JSON.parse(localStorage.getItem('ink'))||{};o.uid=Math.random().toString(36).slice(2,10);delete o.fb;delete o.hiSent;localStorage.setItem(SK,JSON.stringify(o))}}catch(e){}
 let S={xp:0,days:[],done:{},notes:[],lifts:[],wins:[],workouts:0,calm:false},ref=null,sample=null,loaded=false;
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}if(ref&&loaded)ref.set(S).catch(()=>{$('say').textContent='Couldn’t sync just now. Saved on this device only.';if(typeof toast==='function')toast('Sync failed. Saved on this device only.')})}
