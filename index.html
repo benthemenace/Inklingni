@@ -3557,7 +3557,7 @@ const _rm=renderMoves;renderMoves=function(ab){_rm(ab);try{const m=$('moves');m&
 (function(){
 const F=!!window.INK_FRIEND;
 const on=k=>{try{if(typeof areaOn==='function'&&!areaOn(k))return false}catch(_){}return !!document.getElementById(k==='draw'?'mapDraw':'mapInk')&&!!JR[k==='draw'?'mapDraw':'mapInk']};
-window.__qon=k=>{try{if(k==='routine')return true;if(typeof areaOn==='function'&&!areaOn(k))return false}catch(_){}return k==='draw'||k==='ink'?on(k):true};
+window.__qon=k=>{try{if(typeof areaOn==='function'&&!areaOn(k))return false}catch(_){}return k==='draw'||k==='ink'?on(k):true};
 const RID={draw:'mapDraw',ink:'mapInk'};
 const DEXP=[[0,'Brand new. I have barely drawn.'],[1,'I doodle, but never learned the basics.'],[2,'I have practiced and know some basics.'],[3,'I draw often and want to refine.']];
 const DGOAL=[['real','Realistic drawing and portraits'],['fig','Figures, anatomy and the body'],['flash','Tattoo flash and bold design'],['illus','Illustration and characters'],['dig','Digital drawing'],['all','Strong all-round fundamentals']];
