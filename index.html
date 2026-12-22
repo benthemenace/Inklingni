@@ -3772,8 +3772,8 @@ const push=(u,e)=>{const t=TH();(t[u]=t[u]||[]).push(e);if(t[u].length>80)t[u].s
 const frOf=u=>(S.friends||[]).find(f=>f.u===u);
 const unread=()=>Object.values(S.munread||{}).reduce((a,b)=>a+b,0);
 function proc(it,fr){const th=S.msgs&&S.msgs[fr.u];
- if(it.k==='msg'){push(fr.u,{d:'in',t:it.t,x:String(it.b||'').slice(0,280)});S.munread=S.munread||{};S.munread[fr.u]=(S.munread[fr.u]||0)+1;try{toast(fr.n+': '+String(it.b||'').slice(0,60))}catch(_){}}
- else if(it.k==='trade'){const o=parseC(it.o),w=parseC(it.w);if(!o||!w||!it.ref)return;push(fr.u,{d:'in',k:'trade',ref:it.ref,o:it.o,w:it.w,t:it.t,x:String(it.b||'').slice(0,140),st:'pending'});S.munread=S.munread||{};S.munread[fr.u]=(S.munread[fr.u]||0)+1;try{toast(fr.n+' offered a trade.')}catch(_){}}
+ if(it.k==='msg'){push(fr.u,{d:'in',t:it.t,x:String(it.b||'').slice(0,280)});S.munread=S.munread||{};S.munread[fr.u]=(S.munread[fr.u]||0)+1;try{toast(fr.n+': '+String(it.b||'').slice(0,60))}catch(_){}try{mailAdd([{n:fr.n+' sent you a message.',note:1}])}catch(_){}}
+ else if(it.k==='trade'){const o=parseC(it.o),w=parseC(it.w);if(!o||!w||!it.ref)return;push(fr.u,{d:'in',k:'trade',ref:it.ref,o:it.o,w:it.w,t:it.t,x:String(it.b||'').slice(0,140),st:'pending'});S.munread=S.munread||{};S.munread[fr.u]=(S.munread[fr.u]||0)+1;try{toast(fr.n+' offered a trade.')}catch(_){}try{mailAdd([{n:fr.n+' offered you a trade.',note:1}])}catch(_){}}
  else if(it.k==='tradeok'){const tr=S.trades&&S.trades[it.ref];if(!tr||tr.st!=='open'||tr.to!==fr.u)return;tr.st='done';const w=tr.w,isNew=addFlash(w.id,w.s,'trade');push(fr.u,{d:'sys',t:Date.now(),x:fr.n+' accepted. You got '+nm(w)+'.'});try{window.__showPack(flById(w.id),w.s,isNew,'heart','Trade with '+fr.n+'!')}catch(_){}}
  else if(it.k==='tradeno'){const tr=S.trades&&S.trades[it.ref];if(!tr||tr.st!=='open'||tr.to!==fr.u)return;tr.st='declined';const k=keyOf(tr.o.id,tr.o.s);S.fdup[k]=(S.fdup[k]||0)+1;push(fr.u,{d:'sys',t:Date.now(),x:fr.n+' said no thanks. Your '+nm(tr.o)+' is back.'})}
 }
@@ -3782,16 +3782,16 @@ async function poll(){if(polling||!FB.on()||(typeof ARTI==='function'&&ARTI())||
  try{if(!await FB.reg())throw new Error('reg');const r=await FB.call('GET','inbox/'+encodeURIComponent(S.uid)+'/items?pageSize=50');if(!r.ok)throw new Error('list '+r.st);S.tseen=S.tseen||{};let ch=false;
   for(const d of (r.j&&r.j.documents)||[]){const id=String(d.name).split('/').pop(),it=dec(d),fr=frOf(it.from);if(S.tseen[id]){await FB.call('DELETE','inbox/'+encodeURIComponent(S.uid)+'/items/'+encodeURIComponent(id));continue}if(!fr){if(Date.now()-(+it.t||0)>3*864e5)await FB.call('DELETE','inbox/'+encodeURIComponent(S.uid)+'/items/'+encodeURIComponent(id));continue}
    try{proc(it,fr);ch=true}catch(e){}S.tseen[id]=Date.now();const ks=Object.keys(S.tseen);if(ks.length>300)ks.sort((a,b)=>S.tseen[a]-S.tseen[b]).slice(0,ks.length-300).forEach(k=>delete S.tseen[k]);save();await FB.call('DELETE','inbox/'+encodeURIComponent(S.uid)+'/items/'+encodeURIComponent(id))}
-  FB.err=null;if(ch){save();try{if(msheet.classList.contains('open')&&(MV==='msgs'||MV==='flash'||MV==='friends'))drawMore()}catch(_){}}}
+  FB.err=null;if(ch){save();try{if(msheet.classList.contains('open')&&(MV==='msgs'||MV==='mail'))drawMore()}catch(_){}}}
  catch(e){FB.err=String(e&&e.message||e)}polling=false}
 window.__fbPoll=poll;setInterval(poll,45000);setTimeout(poll,6000);
 let MFR=null,MSG='';
 const el2=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const css=document.createElement('style');css.textContent='.mth{max-height:240px;overflow:auto;border:3px solid #17220f;padding:6px;margin:8px 0;background:#f2f8e4}.mth p{margin:4px 0;font-size:15px}.mth .me{text-align:right;font-weight:700}.mth .sys{font-style:italic;opacity:.8}.mth .tr{border:2px dashed #17220f;padding:6px;margin:6px 0}.mnew{background:#17220f;color:#d6e4bd;border-radius:2px;padding:0 6px;margin-left:6px;font-size:12px}#msheet textarea.mmsg{width:100%;box-sizing:border-box}';document.head.append(css);
-V.msgs=r=>{ex();r.append(el('h2',MFR?'Messages':'Messages and trading'));
+V.msgs=r=>{ex();const mb=el('button','Back to Mailbox');mb.onclick=()=>{MFR=null;MV='mail';drawMore()};r.append(mb,el('h2',MFR?'Messages':'Messages and trading'));
  if(typeof ARTI==='function'&&ARTI()){r.append(el('p','Messages and trading work in the installed app, not in this preview page. Open the installed version from your home screen.','hint'));return}
  if(!FB.on()){r.append(el('p','Online messaging is not switched on in this copy yet. Whoever runs the app needs to add the free online database details. Everything else works without it.','hint'));const a=el2('input'),b=el2('input'),sv=el('button','Save and turn on');a.placeholder='Firebase API key';b.placeholder='Firebase project ID';a.setAttribute('aria-label','Firebase API key');b.setAttribute('aria-label','Firebase project ID');const c=FB.cfg();a.value=c.k;b.value=c.p;sv.onclick=()=>{S.fbcfg={apiKey:a.value.trim(),projectId:b.value.trim()};save();drawMore();poll()};r.append(a,b,sv);return}
- if(!MFR||!frOf(MFR)){MFR=null;r.append(el('p','Pick a friend to message or trade with. Add friends first under Friends, gifts and share card.','hint'));if(FB.err)r.append(el('p','Could not reach the online service ('+FB.err+'). It will try again.','hint'));
+ if(!MFR||!frOf(MFR)){MFR=null;r.append(el('p','Pick a friend to message or trade with. Add friends first: More, Flash book, Friends, gifts and share card.','hint'));if(FB.err)r.append(el('p','Could not reach the online service ('+FB.err+'). It will try again.','hint'));
   (S.friends||[]).forEach(f=>{const b=el('button',f.n+((S.munread||{})[f.u]?' ('+S.munread[f.u]+' new)':''));b.onclick=()=>{MFR=f.u;S.munread=S.munread||{};S.munread[f.u]=0;save();drawMore();poll()};r.append(b)});if(!(S.friends||[]).length)r.append(el('p','No friends yet.'));const rf=el('button','Check for new messages');rf.onclick=async()=>{await poll();drawMore()};r.append(rf);return}
  const f=frOf(MFR),bk=el('button','All friends');bk.onclick=()=>{MFR=null;MSG='';drawMore()};r.append(bk,el('h3',f.n,'sh'));
  const box=el2('div',null,'mth');const th=(S.msgs&&S.msgs[f.u])||[];if(!th.length)box.append(el2('p','No messages yet. Say hi!','sys'));
@@ -3816,8 +3816,7 @@ async function acceptTrade(f,m){const o=parseC(m.o),w=parseC(m.w);if(!o||!w||m.s
  try{await FB.send(f.u,{k:'tradeok',ref:m.ref});m.st='accepted';push(f.u,{d:'sys',t:Date.now(),x:'You traded '+nm(w)+' for '+nm(o)+'.'});save();try{window.__showPack(flById(o.id),o.s,isNew,'heart','Trade with '+f.n+'!')}catch(_){}drawMore()}
  catch(e){S.fdup[wk]++;if(isNew)S.flash=S.flash.filter(x=>!(x.id===o.id&&!!x.s===!!o.s));else{const ok=keyOf(o.id,o.s);S.fdup[ok]=Math.max(0,(S.fdup[ok]||0)-1)}save();try{toast('Could not send the answer. Nothing was changed. Try again.')}catch(_){}drawMore()}}
 async function declineTrade(f,m){try{await FB.send(f.u,{k:'tradeno',ref:m.ref});m.st='declined';save();drawMore()}catch(e){try{toast('Could not send. Try again.')}catch(_){}}}
-const _vf=V.friends;V.friends=r=>{_vf(r);try{if(typeof ARTI==='function'&&ARTI())return;const h=r.children[0],b=el('button','Messages and trading'+(unread()?' ('+unread()+' new)':''));b.onclick=()=>{MFR=null;MV='msgs';drawMore()};h.after(b)}catch(_){}};
-const _vl=V.flash;V.flash=r=>{_vl(r);try{if(typeof ARTI==='function'&&ARTI())return;const bs=[...r.querySelectorAll('button')].find(x=>/^Friends, gifts and share card/.test(x.textContent));if(bs){const b=el('button','Messages and trading'+(unread()?' ('+unread()+' new)':''));b.onclick=()=>{MFR=null;MV='msgs';drawMore()};bs.before(b)}}catch(_){}};
+const _vm2=V.mail;V.mail=function(r){_vm2(r);try{if(typeof ARTI==='function'&&ARTI())return;const h=[...r.children].find(x=>x.tagName==='H2'&&x.textContent==='Mailbox')||r.children[0],w=document.createElement('div'),n=unread(),b=el('button','Friend messages and trading'+(n?' ('+n+' new)':''));b.onclick=()=>{MFR=null;MV='msgs';drawMore()};w.append(el('h3','Friends','sh'),el('p',n?n+' new from friends.':'Message friends and trade spare cards.','hint'),b);h.after(w)}catch(_){}};
 })();
 
 /* shop panel */
