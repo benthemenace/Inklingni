@@ -416,7 +416,7 @@ try{if(location.hash!=='#home')history.replaceState(null,'',location.pathname+lo
 window.bootRun=function(force){try{
 if(document.getElementById('boot'))return;
 if(!force&&navigator.webdriver&&!/boot/.test(location.search+location.hash))return;
-let S0={};try{S0=JSON.parse(localStorage.getItem('ink')||'{}')||{}}catch(e){}
+const SK='ink'+(()=>{const m=location.pathname.match(/\/(full|lite)\/(?:index\.html)?$/);return m&&/github\.io$/.test(location.hostname)?'_'+m[1]:''})();let S0={};try{if(SK!=='ink'&&!localStorage.getItem(SK)&&localStorage.getItem('ink')){const o=JSON.parse(localStorage.getItem('ink'))||{};o.uid=Math.random().toString(36).slice(2,10);delete o.fb;delete o.hiSent;localStorage.setItem(SK,JSON.stringify(o))}S0=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
 const rm=!!(S0.acc&&S0.acc.rm)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 let seen=false;try{seen=!!localStorage.getItem('inkboot')}catch(e){}
 const wantSound=!!force||(!S0.mute&&(!seen||!!S0.bootAll));
@@ -449,7 +449,7 @@ window.bootRun();
 const $=id=>document.getElementById(id);
 let S={xp:0,days:[],done:{},notes:[],lifts:[],wins:[],workouts:0,calm:false},ref=null,sample=null,loaded=false;
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function save(){try{localStorage.setItem('ink',JSON.stringify(S))}catch(e){}if(ref&&loaded)ref.set(S).catch(()=>{$('say').textContent='Couldn’t sync just now. Saved on this device only.';if(typeof toast==='function')toast('Sync failed. Saved on this device only.')})}
+function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}if(ref&&loaded)ref.set(S).catch(()=>{$('say').textContent='Couldn’t sync just now. Saved on this device only.';if(typeof toast==='function')toast('Sync failed. Saved on this device only.')})}
 function party(){const p=$('pet');p.classList.remove('yay');void p.getBoundingClientRect();p.classList.add('yay');for(let i=0;i<16;i++){const s=document.createElement('span');s.className='spark';s.textContent=['0','1','/','+'][i%4];s.style.cssText=`left:50%;top:40%;color:${i%2?'#f2b21b':'#e4553f'};--x:${Math.random()*360-180}px;--y:${Math.random()*360-180}px`;document.body.append(s);setTimeout(()=>s.remove(),1000)}}
 function earn(key,xp){const k=day()+key;if(S.done[k])return;S.done[k]=1;S.xp+=xp;if(!S.days.includes(day()))S.days.push(day());save();render();party();juice(xp)}
 const stages=['Bare Flash','Rose','Twin Rose','Dagger','Banner','Crown'];
@@ -3447,7 +3447,7 @@ V.meditate=r=>{ex();r.append(el('h2','Guided meditation'));
  try{const st=document.createElement('style');st.textContent='#mind .chapnow{top:calc(var(--th,100px) + 46px)!important}';document.head.append(st)}catch(_){}
  setInterval(addCard,2000);
  addCard();setTimeout(addCard,1200)})();
-(function(){if(window.INK_FRIEND)return;let tries=0,cv=null;try{const fr=localStorage.getItem('ink_reset')==='1',fresh=!localStorage.getItem('ink');if(fr||fresh){cv=document.createElement('div');cv.id='introcover';cv.style.cssText='position:fixed;inset:0;z-index:99990;background:#a9bc8f';document.body.append(cv);window.__introLock=true;window.__lockIntro&&window.__lockIntro()}}catch(e){}
+(function(){if(window.INK_FRIEND)return;let tries=0,cv=null;try{const fr=localStorage.getItem('ink_reset')==='1',fresh=!localStorage.getItem(SK);if(fr||fresh){cv=document.createElement('div');cv.id='introcover';cv.style.cssText='position:fixed;inset:0;z-index:99990;background:#a9bc8f';document.body.append(cv);window.__introLock=true;window.__lockIntro&&window.__lockIntro()}}catch(e){}
 const drop=()=>{if(cv){cv.remove();cv=null}const o=document.getElementById('introcover');o&&o.remove()};
 const go=()=>{try{
 if(document.getElementById('petpick')||document.getElementById('mchk')){drop();return}
@@ -3934,7 +3934,7 @@ $('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
 $('wipe').onclick=()=>{if(confirm('Erase your pet and all progress on this device? This cannot be undone.')){try{localStorage.removeItem('ink')}catch(_){}location.reload()}};
 
 function merge(x){S=Object.assign(S,x);if(!window.__sndOn)S.mute=true;if(!window.__sgnUser){S.signFlip=closedFlip();S.cus=null}}
-try{merge(JSON.parse(localStorage.getItem('ink'))||{})}catch(e){}
+try{merge(JSON.parse(localStorage.getItem(SK))||{})}catch(e){}
 applySprite();applyProf();
 render();go();careBar();
 if(!S.pet||!S.prof)setup();
