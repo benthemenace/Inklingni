@@ -2508,7 +2508,10 @@ const SPR9=[{n:'Panther',m:'Courage',rows:null,eyes:[[3,5],[11,5]]},
 {n:'Skull',m:'Fearlessness',sil:['....########....','..############..','.##############.','################','################','################','################','.##############.','...##########...','....########....','....########....','....########....','................'],eyes:[[3,4],[10,4]],es:[3,3],holes:[[7,7],[8,7],[6,8],[9,8],[5,11],[7,11],[8,11],[10,11],[7,9],[8,9]]},
 {n:'Swallow',m:'Safe return',sil:['#..............#','###..........###','#####..##..#####','.####..##..####.','..############..','...##########...','....########....','.....######.....','.....######.....','....###..###....','...###....###...','..###......###..','.##..........##.'],eyes:[[7,3]],es:[1,1]},
 {n:'Koi',m:'Perseverance',sil:['.......##.......','.....######.....','....########....','.#..########..#.','.##.########.##.','.##.########.##.','.#..########..#.','....########....','.....######.....','.....######.....','......####......','.....######.....','....##....##....'],eyes:[[5,2],[9,2]],es:[1,1],holes:[[6,4],[8,4],[7,5],[6,6],[8,6],[7,7],[6,8],[8,8]]},
-{n:'Owl',m:'Wisdom',sil:['##............##','####........####','################','################','################','################','################','################','################','################','.##############.','..############..','....########....'],eyes:[[3,3],[10,3]],es:[3,3],holes:[[7,7],[8,7],[7,8],[8,8]]}];
+{n:'Owl',m:'Wisdom',sil:['##............##','####........####','################','################','################','################','################','################','################','################','.##############.','..############..','....########....'],eyes:[[3,3],[10,3]],es:[3,3],holes:[[7,7],[8,7],[7,8],[8,8]]},
+{n:'Wolf',m:'Loyalty',sil:['.##..........##.','.###........###.','.####......####.','.##############.','################','################','.##############.','..############..','...##########...','....########....','.....######.....','......####......','.......##.......'],eyes:[[4, 4], [10, 4]],es:[2, 1],holes:[[7, 10], [8, 10], [2, 6], [13, 6]]},
+{n:'Kraken',m:'Mystery',sil:['....########....','..############..','.##############.','################','################','################','.##############.','..############..','.##.##.##.##.##.','##..##.##.##..##','#..#..#..#..#..#','#.#..#....#..#.#','.#..#......#..#.'],eyes:[[4, 3], [10, 3]],es:[2, 2],holes:[[7, 5], [8, 5], [2, 2], [13, 2]]},
+{n:'Bat',m:'Night vision',sil:['#..............#','##....#..#....##','####..#..#..####','#####.####.#####','################','.##############.','..############..','...##########...','....########....','.....######.....','......####......','.....#....#.....','................'],eyes:[[5, 4], [10, 4]],es:[1, 1],holes:[[7, 7], [8, 7], [3, 6], [12, 6]]}];
 SPR9[0].rows=MAP.slice();
 function mkRows(sp){if(sp.rows)return sp.rows;const g=sp.sil.map(r=>[...r]),[w,h]=sp.es||[2,2];sp.eyes.forEach(([x,y])=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)g[y+j][x+i]='.'});(sp.holes||[]).forEach(([x,y])=>{g[y][x]='.'});return g.map(r=>r.join(''))}
 function applySprite(){const sp=SPR9[(S.pet&&S.pet.icon)||0],e=sp.es||[2,2];MAP=mkRows(sp);const p=document.querySelector('#walker .px path');if(p)p.setAttribute('d',px(MAP));const l=$('lids');if(l)l.setAttribute('d',sp.eyes.map(([x,y])=>`M${x} ${y}h${e[0]}v${e[1]}h-${e[0]}z`).join(''))}
@@ -3864,11 +3867,11 @@ kai:["...######...","..########..","..#mmmmmm#..","..#llllll#..","..#l#ll#l#..",
 };
 const L=(a)=>a;
 const CW={
-vesper:{n:'Reynosferatu',hrs:[11,19],ent:['bats','mist','drop'],ext:['bats','mist','cape'],idle:'',stay:[40,90],
+vesper:{n:'Reynosferatu',hrs:[11,19],ent:['bats','mist','drop','coffin'],ext:['bats','mist','cape'],idle:'',stay:[40,90],
  hi:['Good afternoon. Do mind the shadow.','Ah. The shop. Still standing.','Pardon me. I am very tall and the doorway is not.'],
  ln:['I have watched tattoo trends for four hundred years. Sailor Jerry was a fad. I said so at the time.','Do not mind the ceiling. I simply prefer to be near it.','Someone moved the blackout curtains. I am not saying who. I am saying I noticed.','I would love a tattoo, but it never takes. Heals right up. Tragic.','The sun is merely a rumour, and I intend to keep it that way.','Do you keep garlic bread in the break room? Asking for no reason at all.','These boots were fashionable in 1790. They have come back around twice.','Your sterilizing is immaculate. I would know. I am a connoisseur of hygiene.','I do not bite coworkers. It is in the handbook. Page nine.','Duck, please. I have to get through this door and I am extremely tall.'],
  bye:['I must return to the dusk. Ta.','Until later. Or earlier. Time is flexible.','Do not wait up.'],poke:'You poke a vampire. Bold. He allows it.'},
-duke:{n:'Uncle Grandpa',ent:['walk','smoke','door'],ext:['smoke','stomp','poof'],idle:'cig',stay:[26,40],
+duke:{n:'Uncle Grandpa',ent:['walk','smoke','door','butts'],ext:['smoke','stomp','poof'],idle:'cig',stay:[26,40],
  hi:['Ugh. Morning. Or whatever this is.','Back. Missed me? Didn\u2019t think so.','Who moved my stool.'],
  ln:['Kids today and their digital art. Ink belongs on skin, not a tablet.','The amp in the break room is busted again. Nobody fixes anything around here.','My knees hurt, my ears ring, and somebody ate my lunch.','This coffee tastes like regret. And I would know regret.','Back in my day we got tattooed with a sewing needle and bad decisions.','Who turned the music down? That is not music, that is wallpaper.','Twelve hours on my feet. Twelve! And it is only lunch.','Nobody respects a good power chord anymore.'],
  bye:['That\u2019s it. I\u2019m going out for a smoke.','Need a smoke. Don\u2019t touch my stool.','Gonna go stand outside and be disappointed. Back in a bit.'],poke:'He glares at you. Then at the sky. Then lights up.'},
@@ -3929,7 +3932,7 @@ const ANI={
  walk:{a:'cwiW',t:'linear'},strut:{a:'cwiW',t:'steps(28,end)',sw:1},skid:{a:'cwiK',t:'cubic-bezier(.2,.7,.3,1)'},drop:{a:'cwiD',t:'linear',fx:'dust'},
  pop:{a:'cwiP',t:'ease-out',fx:'spark'},fade:{a:'cwiF',t:'steps(8,end)'},bats:{a:'cwiB',t:'linear',fx:'bats'},mist:{a:'cwiM',t:'steps(10,end)',fx:'mist'},
  bounce:{a:'cwiW',t:'linear',hop:1},skip:{a:'cwiW',t:'linear',hop:1},twirl:{a:'cwiW',t:'linear',spin:1},spiral:{a:'cwiS',t:'ease-out',fx:'spark'},
- smoke:{a:'cwiF',t:'steps(8,end)',fx:'smoke'},door:{a:'cwiK',t:'ease-out',fx:'dust',shake:1},spot:{a:'cwiD',t:'ease-out',fx:'spark'}
+ smoke:{a:'cwiF',t:'steps(8,end)',fx:'smoke'},coffin:{a:'cwiR',t:'steps(20,end)',prop:'coffin',fx:'dust'},butts:{a:'cwiR',t:'steps(20,end)',prop:'butts',fx:'smoke'},door:{a:'cwiK',t:'ease-out',fx:'dust',shake:1},spot:{a:'cwiD',t:'ease-out',fx:'spark'}
 };
 const ANO={
  walk:{a:'cwoW',t:'linear'},strut:{a:'cwoW',t:'steps(28,end)',sw:1},skid:{a:'cwoK',t:'ease-in'},bounce:{a:'cwoW',t:'linear',hop:1},skip:{a:'cwoW',t:'linear',hop:1},
@@ -3942,6 +3945,8 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const css=document.createElement('style');
 css.textContent=`.cwa,.cwb,.cwc{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes cwiR{from{transform:translateY(var(--h))}to{transform:none}}
+@keyframes cwPr{0%,80%{opacity:1}100%{opacity:0}}
 @keyframes cwiW{from{transform:translateX(var(--dx))}to{transform:none}}
 @keyframes cwiK{0%{transform:translateX(var(--dx)) skewX(-18deg)}75%{transform:translateX(-10px) skewX(-14deg)}100%{transform:none}}
 @keyframes cwiD{0%{transform:translateY(-380px)}55%{transform:translateY(0)}68%{transform:translateY(-18px)}80%{transform:translateY(0)}90%{transform:translateY(-5px)}100%{transform:none}}
@@ -4001,6 +4006,7 @@ function charSvg(id,x,feet,k,phase,el,dxv,ent,ext,idx){
  const c=CW[id],rows=SP[id],w=rows[0].length*k,h=rows.length*k,cx=x+w/2,cy=feet-h*.5;
  const A=phase==='in'?ANI[ent]:phase==='out'?ANO[ext]:null,dur=phase==='in'?IN:OUT;
  let st=`--dx:${dxv}px;`;if(A)st+=`animation:${A.a} ${dur}ms ${A.t} forwards;animation-delay:-${el}ms;`;
+ const PR=A&&A.prop&&phase==='in'?A.prop:null;if(PR)st=`--h:${h+k*3}px;animation:cwiR ${dur}ms ${A.t} forwards;animation-delay:-${el}ms;`;
  let inner=spr(rows,k,x,feet-h);
  if(phase==='stay')inner=`<g class="cwc" style="animation:cwIdle ${3+idx*.6}s steps(2) infinite">${inner}</g>`;
  else if(A&&A.hop)inner=`<g class="cwb" style="animation:cwHop .45s steps(3) infinite">${inner}</g>`;
@@ -4008,7 +4014,15 @@ function charSvg(id,x,feet,k,phase,el,dxv,ent,ext,idx){
  else if(A&&A.sw)inner=`<g class="cwb" style="animation:cwSway .6s steps(2) infinite">${inner}</g>`;
  else if(A&&A.shake)inner=`<g class="cwb" style="animation:cwShake .12s steps(2) 6">${inner}</g>`;
  const fx=A&&A.fx?fxMake(A.fx,cx,cy,feet,w,k,phase==='in'?1:-1,el,dur):'';
- return `<g id="cow${idx}" style="pointer-events:none"><ellipse cx="${cx}" cy="${feet}" rx="${w*.55}" ry="${k*1.2}" fill="#17220f" opacity=".25"/><g class="cwa" style="${st}">${inner}</g>${fx}${phase==='stay'?idleFx(c.idle,x,feet,w,h,k):''}<rect class="cowhit" data-i="${idx}" x="${x}" y="${feet-h}" width="${w}" height="${h}" fill="transparent" style="pointer-events:all;cursor:pointer"/></g>`}
+ let pre='',post='',cl0='',cl1='';
+ if(PR){const cy0=feet-k*2.6,I='#17220f',Mm='#6f8656',Ll='#d6e4bd',Ww='#f2f8e4',pa=`style="animation:cwPr ${dur}ms linear forwards;animation-delay:-${el}ms"`;
+  cl0=`<clipPath id="cwcl${idx}"><rect x="${x-w}" y="${feet-h-k*40}" width="${w*3}" height="${h+k*40-k*2.6}"/></clipPath><g clip-path="url(#cwcl${idx})">`;cl1='</g>';
+  if(PR==='coffin'){const W=w*1.7,X=cx-W/2,bt=feet+k*2.2,hh=bt-cy0;
+   pre=`<g ${pa}><polygon points="${cx+W*.28},${cy0+k*.4} ${cx+W*.58},${cy0-k*9} ${cx+W*.8},${cy0-k*8.2} ${cx+W*.5},${cy0+k*.4}" fill="${Mm}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect x="${X+W*.12}" y="${cy0-k*1.2}" width="${W*.76}" height="${k*1.4}" fill="${I}"/></g>`;
+   post=`<g ${pa}><polygon points="${X+W*.18},${cy0} ${X+W*.82},${cy0} ${X+W},${cy0+hh*.5} ${X+W*.82},${bt} ${X+W*.18},${bt} ${X},${cy0+hh*.5}" fill="${Mm}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/><rect x="${cx-k*.5}" y="${cy0+hh*.2}" width="${k}" height="${hh*.6}" fill="${Ww}"/><rect x="${cx-k*1.5}" y="${cy0+hh*.38}" width="${k*3}" height="${k*.8}" fill="${Ww}"/></g>`}
+  else{const W=w*2,bt=feet+k*1.8,ap=feet-k*3.6;let o='';for(let i=0;i<54;i++){const t=((i*37)%100)/100,y=ap+(bt-ap)*(.12+t*.88),half=(W/2)*((y-ap)/(bt-ap)),xx=cx+(((i*53)%100)/50-1)*half,r=(i*47)%180;o+=`<g transform="rotate(${r} ${xx.toFixed(1)} ${y.toFixed(1)})"><rect x="${(xx-k*.9).toFixed(1)}" y="${(y-k*.3).toFixed(1)}" width="${k*1.8}" height="${k*.6}" fill="${Ww}" stroke="${I}" stroke-width="1.4"/><rect x="${(xx+k*.4).toFixed(1)}" y="${(y-k*.3).toFixed(1)}" width="${k*.5}" height="${k*.6}" fill="${Mm}"/></g>`}
+   post=`<g ${pa}><polygon points="${cx-W/2},${bt} ${cx-W*.12},${ap+k} ${cx},${ap} ${cx+W*.14},${ap+k*1.2} ${cx+W/2},${bt}" fill="${Ll}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>${o}</g>`}}
+ return `<g id="cow${idx}" style="pointer-events:none">${pre}<ellipse cx="${cx}" cy="${feet}" rx="${w*.55}" ry="${k*1.2}" fill="#17220f" opacity=".25"/>${cl0}<g class="cwa" style="${st}">${inner}</g>${cl1}${post}${fx}${phase==='stay'?idleFx(c.idle,x,feet,w,h,k):''}<rect class="cowhit" data-i="${idx}" x="${x}" y="${feet-h}" width="${w}" height="${h}" fill="transparent" style="pointer-events:all;cursor:pointer"/></g>`}
 window.__cowSvg=function(RW,RH,FY){
  if(!CWS)return'';const ph=cwPhase(CWS);if(!ph||ph.p==='gone')return'';
  const k=Math.max(4,Math.floor(RH*.0105)),feet=FY+RH*.13;
@@ -4212,24 +4226,50 @@ const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-
 #secintro .sman svg{width:100%;display:block}
 #secintro button.go{width:100%;min-height:48px;font:700 16px system-ui,sans-serif;background:${INK};color:${WH};border:0;border-radius:0;margin-top:4px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#labintro *{animation:none!important}}
+@keyframes lbG{to{transform:rotate(360deg)}}@keyframes lbS{0%{transform:translateX(0)}100%{transform:translateX(18px)}}@keyframes lbSt{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-4px) scale(1.6);opacity:0}}@keyframes lbZ{50%{opacity:0}}#labintro .gear{animation:lbG 4s linear infinite}#labintro .scn{animation:lbS 1.8s linear infinite alternate}#labintro .stm{animation:lbSt 2.4s linear infinite;transform-box:fill-box}#labintro .zap{animation:lbZ .35s steps(2) infinite}
 html.rm #labintro *{animation:none!important}
 `;document.head.append(st)}
-const wallSvg=()=>{let s=`<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="48" fill="${CARD}"/><rect y="48" width="128" height="24" fill="${BG}"/><rect y="48" width="128" height="1.5" fill="${INK}"/>`;
+const wallSvg=()=>{const mini=(i,x,y,w,c)=>{try{return `<svg x="${x}" y="${y}" width="${w}" height="${(w*13/16).toFixed(2)}" viewBox="0 0 16 13"><path d="${px(mkRows(SPR9[i]))}" fill="${c||INK}"/></svg>`}catch(_){return ''}};
+ let s=`<svg viewBox="0 0 128 72" shape-rendering="crispEdges" aria-hidden="true"><rect width="128" height="48" fill="${CARD}"/><rect y="48" width="128" height="24" fill="${BG}"/>`;
  for(let x=0;x<128;x+=16)s+=`<rect x="${x}" y="0" width=".5" height="48" fill="${MID}" opacity=".5"/>`;for(let y=8;y<48;y+=8)s+=`<rect x="0" y="${y}" width="128" height=".5" fill="${MID}" opacity=".5"/>`;
- for(let x=0;x<128;x+=16)s+=`<rect x="${x}" y="60" width="8" height="1" fill="${MID}" opacity=".6"/>`;
- s+=`<rect x="3" y="14" width="12" height="34" fill="${WH}" stroke="${INK}" stroke-width="1.2"/><rect x="5" y="18" width="2" height="2" fill="${INK}"/><rect x="5" y="30" width="8" height="1" fill="${INK}"/>`;
- s+=`<rect x="22" y="12" width="2.5" height="2.5" fill="${INK}"/><rect x="26" y="12" width="2.5" height="2.5" fill="${MID}"/>`;
- // shelf with flasks
- s+=`<rect x="22" y="22" width="30" height="1.5" fill="${INK}"/>`;
- [[25,15],[33,13],[41,16],[47,14]].forEach(([x,y],i)=>{s+=`<path d="M${x+1.5} ${y}h3v3l2.5 5.5v1.5h-8v-1.5l2.5-5.5z" fill="${i%2?LT:WH}" stroke="${INK}" stroke-width=".8"/><rect class="bub" style="animation-delay:${i*.5}s" x="${x+2.8}" y="${y+5}" width="1" height="1" fill="${INK}"/>`});
- // machine on right
+ // floor checker + baseboard
+ for(let r=0;r<3;r++)for(let c=0;c<32;c++)if((r+c)%2===0)s+=`<rect x="${c*4}" y="${50+r*8}" width="4" height="8" fill="${MID}" opacity=".28"/>`;
+ s+=`<rect y="48" width="128" height="1.5" fill="${INK}"/>`;
+ // ceiling pipes, valves and lamps
+ s+=`<rect width="128" height="4" fill="${INK}"/><rect y="4" width="128" height="1" fill="${MID}"/>`;
+ [18,52,88,118].forEach(x=>s+=`<rect x="${x}" y="3" width="3" height="3" fill="${LT}" stroke="${INK}" stroke-width=".6"/>`);
+ [[30],[66],[104]].forEach(([x],i)=>{s+=`<rect x="${x+1.2}" y="5" width=".8" height="4" fill="${INK}"/><path d="M${x-3} 13l3 -4 3 4z" fill="${LT}" stroke="${INK}" stroke-width=".8"/><rect class="lbl" style="animation-delay:${i*.4}s" x="${x-2}" y="13.5" width="4" height="1.2" fill="${WH}"/>`});
+ // steam puffs from pipe valve
+ [0,.8,1.6].forEach(d=>s+=`<rect class="stm" style="animation-delay:${d}s" x="${52}" y="6" width="2" height="2" fill="${WH}"/>`);
+ // door with window
+ s+=`<rect x="3" y="14" width="12" height="34" fill="${WH}" stroke="${INK}" stroke-width="1.2"/><rect x="5.5" y="17" width="7" height="8" fill="${LT}" stroke="${INK}" stroke-width=".8"/><rect x="5" y="31" width="8" height="1" fill="${INK}"/><rect x="12" y="32" width="1.4" height="3" fill="${INK}"/><rect x="5" y="35" width="8" height="1" fill="${MID}"/>`;
+ // specimen shelf with jars holding tiny monsters
+ s+=`<rect x="20" y="23" width="32" height="1.6" fill="${INK}"/>`;
+ [[22,3],[31,1],[40,10]].forEach(([x,i],k)=>{s+=`<rect x="${x}" y="12.5" width="9" height="10.5" fill="${WH}" stroke="${INK}" stroke-width=".9"/><rect x="${x-.5}" y="11.3" width="10" height="1.6" fill="${INK}"/>`+mini(i,x+1.2,15.6,6.6)+`<rect class="bub" style="animation-delay:${k*.7}s" x="${x+6.8}" y="20" width=".9" height=".9" fill="${INK}"/><rect class="bub" style="animation-delay:${k*.7+1.1}s" x="${x+1.6}" y="21" width=".9" height=".9" fill="${INK}"/>`});
+ s+=`<rect x="49" y="19" width="2.4" height="4" fill="${INK}"/>`;
+ // chalkboard diagram: FEED > GROW > UNLOCK
+ s+=`<rect x="24" y="27" width="28" height="19" fill="${INK}" stroke="${MID}" stroke-width="1.2"/>`+
+  `<circle cx="30" cy="35" r="2.6" fill="none" stroke="${WH}" stroke-width=".9"/><rect x="29.3" y="33.5" width="1.4" height="1.4" fill="${WH}"/><path d="M34 35h5m-1.6 -1.4l1.6 1.4l-1.6 1.4" stroke="${WH}" stroke-width=".8" fill="none"/>`+
+  `<path d="M42 38v-6M42 32l-2 2M42 32l2 2" stroke="${WH}" stroke-width=".8" fill="none"/><path d="M45 35h2.5m-1 -1l1 1l-1 1" stroke="${WH}" stroke-width=".8" fill="none"/><path d="M49.4 32.4l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="${WH}"/>`+
+  `<rect x="27" y="41" width="9" height=".8" fill="${LT}"/><rect x="27" y="43" width="14" height=".8" fill="${LT}" opacity=".7"/><rect x="46" y="43" width="3" height="1" fill="${MID}"/>`;
+ // wall-mounted monitor above bench with moving line graph
+ s+=`<rect x="58" y="14" width="24" height="14" fill="${INK}" stroke="${MID}" stroke-width="1"/><rect x="60" y="16" width="20" height="10" fill="${LT}"/><path d="M61 23l3 -3 3 4 3 -6 3 5 3 -2 3 3 2 -2" stroke="${INK}" stroke-width=".9" fill="none"/><rect class="scn" x="60" y="16" width="1.4" height="10" fill="${INK}" opacity=".55"/>`;
+ // tesla coil
+ s+=`<rect x="89" y="40" width="7" height="7" fill="${INK}"/><rect x="90.4" y="39" width="4.2" height="1.6" fill="${MID}"/><path d="M92.5 38.5v-14" stroke="${INK}" stroke-width="1.6"/>`+[0,1,2].map(i=>`<rect x="${90.5-i*0}" y="${28+i*3.2}" width="4" height="1" fill="${INK}"/>`).join('')+`<circle cx="92.5" cy="22.5" r="3.4" fill="${WH}" stroke="${INK}" stroke-width="1"/><g class="zap"><path d="M89.5 20.5l-3 -2 2 -1 -3 -3M95.5 20.5l3 -2 -2 -1 3 -3M92.5 19l.5 -3 -1.4 -1 1 -3" stroke="${INK}" stroke-width=".8" fill="none"/></g>`;
+ // big machine with gear, bars, screen scan
  s+=`<rect x="98" y="10" width="26" height="38" fill="${LT}" stroke="${INK}" stroke-width="1.2"/><rect x="101" y="14" width="20" height="12" fill="${WH}" stroke="${INK}" stroke-width="1"/>`;
- ['DRAW','INK','MIND','BODY','ROUTINE'].forEach((t,i)=>{s+=`<rect x="103" y="${16+i*2}" width="${6+i*2}" height="1" fill="${i%2?MID:INK}"/>`});
- s+=`<rect x="101" y="30" width="3" height="3" fill="${INK}"/><rect class="lbl" x="107" y="30" width="3" height="3" fill="${INK}"/><rect x="113" y="30" width="3" height="3" fill="${MID}"/><rect x="101" y="37" width="20" height="2" fill="${INK}"/><rect x="101" y="41" width="20" height="2" fill="${MID}"/>`;
- // bench with dome
+ [6,9,12,15,18].forEach((w,i)=>{s+=`<rect x="103" y="${16+i*2}" width="${w}" height="1" fill="${i%2?MID:INK}"/>`});
+ s+=`<rect class="scn" x="101" y="14" width="1.6" height="12" fill="${INK}" opacity=".4"/><rect x="101" y="30" width="3" height="3" fill="${INK}"/><rect class="lbl" x="107" y="30" width="3" height="3" fill="${INK}"/><rect x="113" y="30" width="3" height="3" fill="${MID}"/><rect class="lbl" style="animation-delay:.5s" x="118" y="30" width="3" height="3" fill="${INK}"/><rect x="101" y="37" width="20" height="2" fill="${INK}"/><rect x="101" y="41" width="20" height="2" fill="${MID}"/>`;
+ s+=`<g class="gear" style="transform-origin:111px 6.5px"><circle cx="111" cy="6.5" r="3.4" fill="${WH}" stroke="${INK}" stroke-width=".9"/>`+[0,45,90,135].map(a=>`<rect x="109.9" y="2.2" width="2.2" height="8.6" fill="${INK}" transform="rotate(${a} 111 6.5)" opacity=".9"/>`).join('')+`<circle cx="111" cy="6.5" r="1" fill="${WH}"/></g>`;
+ // hanging cables to floor
+ s+=`<path d="M98 44H94v8h-10" stroke="${INK}" stroke-width="1" fill="none"/>`;
+ // bench with dome, rack, microscope
  s+=`<rect x="54" y="44" width="30" height="2.5" fill="${INK}"/><rect x="56" y="46" width="2" height="14" fill="${INK}"/><rect x="80" y="46" width="2" height="14" fill="${INK}"/><rect x="58" y="49" width="22" height="1" fill="${MID}"/>`;
- s+=`<path d="M60 44a9 9 0 0 1 18 0z" fill="${WH}" stroke="${INK}" stroke-width="1" opacity=".9"/>`;
- try{s+=`<svg x="63" y="34.5" width="12" height="9.75" viewBox="0 0 16 13"><path d="${px(mkRows(SPR9[0]))}" fill="${INK}"/></svg>`}catch(_){}
+ [[79,WH],[81,MID],[83,LT]].forEach(([x,c],i)=>{s+=`<rect x="${x-.6}" y="38.5" width="1.8" height="5.5" fill="${c}" stroke="${INK}" stroke-width=".5"/>`});
+ s+=`<path d="M55.5 43.5h4v-1.4h-1.2v-2.4l1.6 -1.6" stroke="${INK}" stroke-width="1" fill="none"/><rect x="58.4" y="36.6" width="2" height="1.4" fill="${INK}"/>`;
+ s+=`<path d="M60.5 44a8.5 8.5 0 0 1 17 0z" fill="${WH}" stroke="${INK}" stroke-width="1" opacity=".92"/><rect x="61.6" y="39" width="1.4" height="1.4" fill="${INK}" opacity=".4"/>`+mini(0,63,34.5,12);
+ // floor cable and rug
+ s+=`<rect x="36" y="64" width="30" height="5" fill="${MID}" opacity=".35"/><path d="M36 64h30M36 69h30" stroke="${INK}" stroke-width=".6" stroke-dasharray="2 1.5"/>`;
  return s+`</svg>`};
 function labIntro(done,opt){
  opt=opt||{};if(document.getElementById('labintro'))return;
