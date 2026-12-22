@@ -3748,7 +3748,7 @@ const sync=()=>{try{const intro=!!(window.__introFlow||S.introChain),open=!!(doc
 window.__qsync=sync;new MutationObserver(sync).observe(document.body,{childList:true});setInterval(sync,200);sync()})();
 /* ===== friend messages and trading (Firebase REST) ===== */
 (function(){
-window.FBCFG=window.FBCFG||{apiKey:'',projectId:''};
+window.FBCFG=window.FBCFG||{apiKey:'AIzaSyCLRsS1HZb_Fxl5Qc2Wf34M980S9ftHm34',projectId:'inkling-850fb'};
 const enc=o=>{const f={};Object.keys(o).forEach(k=>{const v=o[k];if(v==null||v==='')return;f[k]=typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}});return{fields:f}};
 const dec=d=>{const o={};Object.keys((d&&d.fields)||{}).forEach(k=>{const v=d.fields[k];o[k]=v.stringValue!=null?v.stringValue:v.integerValue!=null?+v.integerValue:''});return o};
 const FB={
