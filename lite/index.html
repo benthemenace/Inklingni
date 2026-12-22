@@ -4606,7 +4606,7 @@ const unreadF=()=>{try{return Object.values(S.munread||{}).reduce((a,b)=>a+b,0)}
 const markRead=()=>{const m=S.mail||[];if(m.some(x=>!x.read)){m.forEach(x=>x.read=true);save();setTimeout(()=>{try{window.__drawRoom()}catch(e){}},50)}};
 V.mail=function(r){ex();window.__mailMsg=1;const tab=window.__mtab||'friends';const[tr,nt]=mailSplit();
  const cnt={friends:unreadF(),prizes:tr.length+((S.chapChest||[]).length),notes:nt.length};
- r.append(el('h2','Mailbox'));const bar=el('div',null,'mtabs');bar.setAttribute('role','tablist');
+ const bar=el('div',null,'mtabs');bar.setAttribute('role','tablist');
  TABS.forEach(([k,t])=>{const b=el('button',t+(cnt[k]?' ('+cnt[k]+')':''));b.setAttribute('role','tab');b.setAttribute('aria-pressed',k===tab?'true':'false');b.onclick=()=>{window.__mtab=k;drawMore()};bar.append(b)});r.append(bar);
  const pane=el('div',null,'mpane');r.append(pane);
  if(tab==='friends'){V.friends(pane);const h=pane.querySelector('h2');if(h)h.remove()}
@@ -4642,6 +4642,7 @@ if(!document.getElementById('menucss')){const st=document.createElement('style')
 const skip=['hub','hubcat','msgs'];
 const _d=drawMore;drawMore=function(){const r=_d.apply(this,arguments);try{decor()}catch(e){}return r};
 function decor(){const m=msheet;if(MV==='hub'||MV==='msgs')return;const kids=[...m.children];const back=kids.find(x=>x.tagName==='BUTTON'&&/^Back to/.test(x.textContent));const h2=m.querySelector('h2');const title=h2?h2.textContent:'';
+ if(MV==='mail'){if(back)back.remove();return}
  /* recents */
  if(V[MV]&&!skip.includes(MV)&&MV!=='mail'&&title){S.mrec=(S.mrec||[]).filter(z=>z.v!==MV);S.mrec.unshift({v:MV,t:title});S.mrec=S.mrec.slice(0,4);save()}
  if(!back)return;
