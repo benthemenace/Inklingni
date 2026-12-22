@@ -881,7 +881,7 @@ async function copyText(t,inp){try{await navigator.clipboard.writeText(t);return
 const msheet=mkSheet('msheet');let MV='hub',TM=null;
 const moreBtn=document.createElement('button');moreBtn.id='more';moreBtn.innerHTML=ico('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>')+'<span>More</span><i class="badge n" hidden></i>';moreBtn.setAttribute('aria-label','More tools');laterBtn.before(moreBtn);
 const V={};
-function drawMore(){if(MV!=='flash')window.__inFlash=0;msheet.replaceChildren(xb());if(MV==='msgs'){msheet.firstChild.onclick=()=>{MFR=null;MSG='';MV='friends';drawMore()}}if(MV==='hub')window.__hubcat=null;if(MV!=='hub'&&MV!=='msgs'){const fm=MV==='friends'&&window.__fromMail,fb=['sketch','friends','prompt'].includes(MV)&&!fm,hc=!fb&&!fm&&MV!=='hubcat'&&window.__hubcat&&HUBC[window.__hubcat],b=el('button',fm?'Back to Mailbox':fb?'Back to Flash book':hc?'Back to '+HUBC[window.__hubcat][0]:'Back to More');b.onclick=()=>{MV=fm?'mail':fb?'flash':hc?'hubcat':'hub';if(MV!=='friends')window.__fromMail=0;drawMore()};msheet.append(b)}(V[MV]||V.hub)(msheet);msheet.scrollTop=0}
+function drawMore(){if(MV!=='flash')window.__inFlash=0;msheet.replaceChildren(xb());if(MV==='msgs'){msheet.firstChild.onclick=()=>{MFR=null;MSG='';MV=window.__mailMsg?'mail':'friends';drawMore()}}if(MV==='hub')window.__hubcat=null;if(MV!=='hub'&&MV!=='msgs'){const fm=MV==='friends'&&window.__fromMail,fb=['sketch','friends','prompt'].includes(MV)&&!fm,hc=!fb&&!fm&&MV!=='hubcat'&&window.__hubcat&&HUBC[window.__hubcat],b=el('button',fm?'Back to Mailbox':fb?'Back to Flash book':hc?'Back to '+HUBC[window.__hubcat][0]:'Back to More');b.onclick=()=>{MV=fm?'mail':fb?'flash':hc?'hubcat':'hub';if(MV!=='friends')window.__fromMail=0;drawMore()};msheet.append(b)}(V[MV]||V.hub)(msheet);msheet.scrollTop=0}
 function openMore(v){window.__inFlash=0;closeMenu();closeSheets();if(!window.__keepcat)window.__hubcat=null;MV=v||'hub';ex();drawMore();msheet.classList.add('open')}
 moreBtn.onclick=()=>{msheet.classList.contains('open')?closeSheets():openMore()};
 function moreBadge(){const b=moreBtn.querySelector('.badge'),sun=new Date().getDay()===0&&S.lastReview!==wkKey();b.hidden=!sun;b.textContent='!'}
@@ -4489,7 +4489,7 @@ const DV=[
   'Combining them is called successive relearning: try to retrieve it, check yourself, and come back again after a gap.'],
   'Try this: draw an object from memory, compare it with the real one, then try again in two days.',['apadp','carp','dunr']]
  ]]];
-const SRCG=[['Deep dives: drawing and learning',['pal','oal','cbq','nga','apadp','carp','dunr'],'draw'],['Deep dives: tattoo health and the artist\u2019s body',['dermnet','mayot','nmed','pmct','niosh','osun','harvh','assh','ohow'],'ink'],['Deep dives: strength and recovery',['acsm09','nasmb','nscap','slmus'],''],['Deep dives: Mind skills',['anxc','ccit','psyt','nasm2','autsoc','aaa','sipsy'],''],['Deep dives: routines and executive function',['nhsleic','hcdc','webmd','ndi','underst'],'']];
+window.__DV=DV;const SRCG=[['Deep dives: drawing and learning',['pal','oal','cbq','nga','apadp','carp','dunr'],'draw'],['Deep dives: tattoo health and the artist\u2019s body',['dermnet','mayot','nmed','pmct','niosh','osun','harvh','assh','ohow'],'ink'],['Deep dives: strength and recovery',['acsm09','nasmb','nscap','slmus'],''],['Deep dives: Mind skills',['anxc','ccit','psyt','nasm2','autsoc','aaa','sipsy'],''],['Deep dives: routines and executive function',['nhsleic','hcdc','webmd','ndi','underst'],'']];
 const _src=V.src;V.src=function(r){_src(r);SRCG.forEach(([t,ids,area])=>{if(area&&N().includes(area))return;r.append(el('h3',t,'sh'));const ul=el('ul');srcLi(ids,ul);r.append(ul)})};
 V.dive=r=>{if(typeof ex==='function'){try{ex()}catch(e){}}
  r.append(el('h2','Deep dives'),el('p','Short lessons gathered from universities, hospitals, health agencies and education sites in December 2026. Each one lists its sources. This is general education, not medical or mental health advice. If you are in crisis, call or text 988 in the US, or visit findahelpline.com for other countries.','hint'));
@@ -4511,6 +4511,121 @@ V.dive=r=>{if(typeof ex==='function'){try{ex()}catch(e){}}
 [/^mapInk\|.*(clean setup|safety, law)/i,['dermnet','niosh']],[/^mapInk\|.*(healing|touch-up)/i,['dermnet','mayot','nmed','pmct']],[/^mapInk\|.*(business|style and career|line work|shading|black and gray|black and color)/i,['niosh','osun','harvh','assh','ohow']],
 [/^mapGym\|.*(recovery|sleep)/i,['slmus']],[/^mapGym\|/i,['acsm09','nasmb','nscap']],[/^path\|/i,['anxc','ccit','hcdc']]];
 srcFor=function(id,cn){const k=id+'|'+cn;let a=_sf(id,cn).slice();X.forEach(([re,ids])=>{if(re.test(k))ids.forEach(i=>{if(!a.includes(i))a.push(i)})});return a.slice(0,10)}}
+/* ---- Deep dives 2: learning techniques, plus the 3-tab mailbox ---- */
+(function(){
+const N=()=>window.NOAREA||[];
+const DVX={
+ dv_val:{m:3,q:['What does squinting at a reference help you see?',['The small details','The big light and dark shapes','The exact colors'],1,'Squinting hides small detail so the overall light and dark pattern stands out.'],
+  ex:['Worked example, a mug on a table:','Light: the top rim and the side facing the window.','Middle: the front curve of the mug.','Dark: the inside of the cup and the shadow it casts.'],
+  turn:'Your turn: pick an object near you and write where its light, middle and dark areas sit.'},
+ dv_free:{m:2,q:['What can studying old master drawings teach you?',['How skilled artists simplify what they see','Nothing, because tutorials cover it','Only which paper to buy'],0,'Real drawings show simplifying choices that step-by-step tutorials can skip.']},
+ dv_pc_draw:{m:5,pc:true,t:'Practice: a three-value study',pts:['Choose one simple object and set it by a window.','Squint, then draw its big shapes in three values only: light, middle, dark.','Stop after about 10 minutes and check your work against the list below.'],
+  chk:['My darkest dark is clearly darker than my middle.','My lightest light is still lighter than my middle.','I drew big shapes before small details.','The object looks solid, not flat.'],
+  ex:['Worked example: an egg on paper. Light: top left. Middle: the soft curve. Dark: the thin core shadow and the cast shadow.'],
+  turn:'Repeat this exact study in two days and compare your scores.',srcs:['pal','oal','cbq','apadp']},
+ dv_rx:{m:3,q:['Which ink color is named most often in allergic reactions?',['Red','Black','White'],0,'Red pigment is the one most often linked with allergic and lichenoid reactions.']},
+ dv_body:{m:3,q:['What did the artist ergonomics study find?',['Artists were never over strain limits','All artists measured went over recommended limits in at least one muscle group','Only beginners were affected'],1,'All 10 artists exceeded recommended limits somewhere, mostly the upper trapezius.']},
+ dv_pc_ink:{m:5,pc:true,t:'Practice: clean line reps (practice skin or paper)',pts:['Use practice skin or paper, never a person, for line practice.','Draw ten lines of the same length with the same pressure, then ten curves.','Check each row against the list below.'],
+  chk:['My lines keep an even width from start to end.','Lines start and stop where I meant.','Curves are smooth, with no wobble or flat spots.','I took a break and stretched before row two.'],
+  ex:['Worked example: a good row looks like ten matching lines, evenly spaced, with the same weight at both ends. The most common flaw is a thicker start from slowing down.'],
+  turn:'Next session, repeat the same row and aim to beat your last score.',srcs:['niosh','harvh','apadp','dermnet']},
+ dv_ov:{m:3,q:['What does progressive overload mean?',['Doing the same weight forever','Gradually asking a bit more of your body over time','Training until you are in pain'],1,'It means a small, steady increase in reps, weight or form difficulty.'],
+  ex:['Worked example: week 1, 3 sets of 8. Week 2, 3 sets of 9. Week 3, 3 sets of 10. Then add a little weight and drop back to 8 reps.'],
+  turn:'Your turn: write this week\u2019s plan for one exercise, adding one rep a week.'},
+ dv_sl:{m:2,q:['Which is linked with worse health outcomes in adults?',['Sleeping 7 to 8 hours','Sleeping under 7 or over 9 hours','Keeping a steady wind-down time'],1,'Both short and very long sleep were associated with worse outcomes.']},
+ dv_pc_gym:{m:4,pc:true,t:'Practice: a form check',pts:['Pick one lift and use a light weight.','Do five slow reps. Film yourself from the side if you can.','Check them against the list below.'],
+  chk:['My back stayed in a steady line.','I lowered the weight under control.','I used a full range of motion.','I felt no sharp pain.'],
+  ex:['Worked example: on a squat, ribs stay stacked over hips, knees track over toes, and the lowering phase takes about two to three seconds.'],
+  turn:'Pain is a stop sign. Check your form again next session at the same weight.',srcs:['acsm09','nasmb','nscap']},
+ dv_cbt:{m:3,q:['How do CBT skills get easier?',['With practice','By avoiding the topic','They never change'],0,'The more you use CBT skills, the easier they get.']},
+ dv_ov2:{m:3,q:['What is an autistic meltdown?',['A choice or tantrum','An involuntary response to overwhelming stress or sensory input','A sign of bad behaviour'],1,'It is an involuntary response when coping capacity is exceeded.']},
+ dv_ef:{m:3,q:['Which makes a task easier to start?',['A big vague goal','A tiny, specific first step','Waiting for motivation'],1,'Small, specific steps cut decisions and make starting easier.'],
+  ex:['Worked example: \u201cclean the kitchen\u201d becomes 1. load the dishwasher, 2. wipe the counters, 3. take out the trash.'],
+  turn:'Your turn: write the first two-minute step of a task you have been avoiding.'},
+ dv_rt:{m:3,q:['What is an if-then script for?',['Planning for a disruption ahead of time','Making routines stricter','Avoiding all change'],0,'It is a short plan for what you will do when something disrupts your day.']},
+ dv_pc_rt:{m:3,pc:true,t:'Practice: the two-minute start',pts:['Pick one task you have been avoiding.','Set a timer for two minutes and do only the first step.','Check how it went against the list below.'],
+  chk:['I started within a couple of minutes of deciding.','I stopped when the timer ended, or kept going by choice.','I felt a bit less stuck afterward.'],
+  ex:['Worked example: the task is email. The first step is only opening the draft and typing the greeting.'],
+  turn:'Try again tomorrow at the same time of day.',srcs:['webmd','ndi','hcdc']},
+ dv_lr:{m:3,q:['Which pair of strategies is best supported by research?',['Rereading and highlighting','Spacing and retrieval practice','Cramming and reading faster'],1,'Spreading practice over days and trying to recall before looking are among the best-supported strategies.']}
+};
+const EXTRA=[['draw','dv_pc_draw'],['ink','dv_pc_ink'],['gym','dv_pc_gym'],['routine','dv_pc_rt']];
+const DV=window.__DV||[];
+EXTRA.forEach(([a,id])=>{const g=DV.find(x=>x[0]===a);if(g&&!g[2].find(y=>y[0]===id)){const d=DVX[id];g[2].push([id,d.t,d.pts,d.turn,d.srcs])}});
+const dd=()=>{S.dive=S.dive||{};return S.dive};
+const rec=id=>{const v=dd()[id];return v&&typeof v==='object'?v:(v?{r:1}:{})};
+const setRec=(id,o)=>{const c=rec(id);dd()[id]=Object.assign(c,o);save()};
+const addD=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return day(t)};
+const STEP=[1,2,4,8,16];
+const due=()=>{const out=[];DV.forEach(([a,,items])=>{if(a==='draw'&&N().includes('draw'))return;if(a==='ink'&&N().includes('ink'))return;items.forEach(it=>{const r=rec(it[0]);if(r.due&&r.due<=day()&&DVX[it[0]]&&DVX[it[0]].q)out.push(it)})});return out};
+const snd=f=>{if(S.dsound){try{chime(f)}catch(e){}}};
+const calm=()=>!!S.dcalm;
+const chunk=(ul,pts)=>{const sz=calm()?pts.length:3;let shown=0;const add=()=>{pts.slice(shown,shown+sz).forEach(p=>ul.append(el('li',p)));shown=Math.min(pts.length,shown+sz)};add();if(shown<pts.length){const b=el('button','Next points ('+shown+' of '+pts.length+' shown)');b.onclick=()=>{add();if(shown>=pts.length)b.remove();else b.textContent='Next points ('+shown+' of '+pts.length+' shown)'};ul.after(b)}};
+const quiz=(id,x,wrap,redraw)=>{const q=x.q;wrap.append(el('h4','Check yourself','sh'),el('p',q[0]));const out=el('p','','hint');const row=el('div',null,'chips');
+ q[1].forEach((o,i)=>{const b=el('button',o);b.onclick=()=>{const ok=i===q[2];const r=rec(id);const box=ok?Math.min((r.b||0)+1,STEP.length-1):0;setRec(id,{b:box,due:addD(day(),STEP[box]),last:day(),ok:ok?(r.ok||0)+1:(r.ok||0)});out.textContent=(ok?'Right. ':'Not quite. ')+q[3]+(ok?' You will see this again in '+STEP[box]+' day'+(STEP[box]===1?'':'s')+'.':' You will see it again tomorrow.');row.querySelectorAll('button').forEach(z=>z.disabled=true);if(ok){snd([660,880]);try{earn('dv_'+id,3)}catch(e){}}};row.append(b)});
+ const sk=el('button','Skip question');sk.onclick=()=>{out.textContent='Skipped. No pressure, it is here whenever you want it.';row.querySelectorAll('button').forEach(z=>z.disabled=true)};row.append(sk);wrap.append(row,out)};
+const pcBlock=(id,x,wrap)=>{wrap.append(el('h4','Self-check','sh'),el('p','Tick what is true for your latest try. Be kind and honest, this is only for you.','hint'));const boxes=[];x.chk.forEach(c=>{const l=document.createElement('label');l.className='chk';const i=document.createElement('input');i.type='checkbox';l.append(i,' '+c);wrap.append(l);boxes.push(i)});
+ const log=el('button','Save this try');const out=el('p','','hint');const hist=()=>{const h=(rec(id).h||[]);out.textContent=h.length?'Your tries: '+h.slice(-6).map(z=>z[1]+'/'+z[2]).join(', ')+(h.length>1&&h[h.length-1][1]>h[0][1]?'. You are improving.':'.'):'No tries saved yet.'};
+ log.onclick=()=>{const n=boxes.filter(b=>b.checked).length;const h=(rec(id).h||[]).slice(-19);h.push([day(),n,boxes.length]);setRec(id,{h,due:addD(day(),2),last:day()});boxes.forEach(b=>b.checked=false);snd([523,659,784]);try{earn('dvp_'+id,4)}catch(e){};hist();toast('Saved '+n+' of '+boxes.length+'. Try again in two days.')};
+ wrap.append(log,out);hist()};
+V.dive=function(r){try{ex()}catch(e){}
+ r.append(el('h2','Deep dives'),el('p','Short lessons gathered from universities, hospitals, health agencies and education sites in December 2026. Each lists its sources. This is general education, not medical or mental health advice. If you are in crisis, call or text 988 in the US, or visit findahelpline.com for other countries.','hint'));
+ const opts=el('div',null,'chips');const cb=el('button','Calm view: '+(S.dcalm?'on':'off'));cb.setAttribute('aria-pressed',S.dcalm?'true':'false');cb.onclick=()=>{S.dcalm=S.dcalm?0:1;save();drawMore()};const sb=el('button','Lesson sounds: '+(S.dsound?'on':'off'));sb.setAttribute('aria-pressed',S.dsound?'true':'false');sb.onclick=()=>{S.dsound=S.dsound?0:1;save();drawMore()};opts.append(cb,sb);r.append(opts,el('p','Calm view shows every point at once, with plain text and no sounds. There are no timers anywhere in lessons.','hint'));
+ const dl=due();if(dl.length){const box=el('div',null,'refc');box.append(el('b','Remember this? '+dl.length+' due'),el('p','A quick check on '+dl.map(z=>z[1]).slice(0,3).join(', ')+(dl.length>3?' and more':'')+'. Open the lesson to answer.','hint'));r.append(box)}
+ let tot=0,got=0;const list=[];DV.forEach(g=>{if(g[0]==='draw'&&N().includes('draw'))return;if(g[0]==='ink'&&N().includes('ink'))return;g[2].forEach(i=>{tot++;if(rec(i[0]).r)got++})});
+ const pg=document.createElement('progress');pg.max=tot;pg.value=got;pg.setAttribute('aria-label','Lessons read');r.append(pg,el('p','Read '+got+' of '+tot+' lessons.','hint'));
+ DV.forEach(([area,title,items])=>{if(area==='draw'&&N().includes('draw'))return;if(area==='ink'&&N().includes('ink'))return;
+  const gr=items.filter(i=>rec(i[0]).r).length;r.append(el('h3',title+': '+gr+' of '+items.length,'sh'));
+  items.forEach(([id,t,pts,tryit,srcs],k)=>{const x=DVX[id]||{};const d=document.createElement('details');d.className='srcbox';const sm=document.createElement('summary');const dueNow=rec(id).due&&rec(id).due<=day();sm.textContent=(rec(id).r?'\u2713 ':'')+t+' ('+(x.m||3)+' min'+(dueNow?', due':'')+')';d.append(sm);
+   d.append(el('p','Lesson '+(k+1)+' of '+items.length+' in '+title,'hint'));
+   const body=el('div');d.append(body);
+   const full=()=>{body.replaceChildren();const ul=el('ul');body.append(ul);chunk(ul,pts);
+    if(x.ex&&!S.dcalm){const e=document.createElement('details');e.append(Object.assign(document.createElement('summary'),{textContent:'Worked example'}));x.ex.forEach(z=>e.append(el('p',z)));if(x.turn){e.append(el('p',x.turn,'hint'));const ta=document.createElement('textarea');ta.rows=2;ta.setAttribute('aria-label','Your turn');ta.placeholder='Your turn (optional)';ta.value=(rec(id).turn||'');ta.oninput=()=>{setRec(id,{turn:ta.value})};e.append(ta)}body.append(e)}
+    else if(x.ex){x.ex.forEach(z=>body.append(el('p',z)));if(x.turn)body.append(el('p',x.turn,'hint'))}
+    body.append(el('p',tryit,'hint'));
+    if(x.pc)pcBlock(id,x,body);
+    if(x.q)quiz(id,x,body);
+    body.append(el('h4','Say it your way','sh'),el('p','Explain this in one line, in your own words. Typing, or your keyboard\u2019s mic, both work.','hint'));const tb=document.createElement('textarea');tb.rows=2;tb.setAttribute('aria-label','Explain in your own words');tb.value=rec(id).tb||'';tb.oninput=()=>{setRec(id,{tb:tb.value})};body.append(tb);
+    body.append(el('h4','Sources','sh'));const su=el('ul');srcLi(srcs,su);body.append(su)};
+   const gs=el('button','Gentle start: just the first step');gs.onclick=()=>{body.replaceChildren();body.append(el('p',pts[0]),el('p',tryit,'hint'));const more=el('button','Show the whole lesson');more.onclick=full;body.append(more)};
+   if(!x.pc&&!calm())d.append(gs);full();
+   d.addEventListener('toggle',()=>{if(d.open&&!rec(id).r){setRec(id,{r:1,at:day(),due:rec(id).due||addD(day(),x.q?1:2)});sm.textContent='\u2713 '+sm.textContent}});
+   r.append(d)})})};
+/* hub tile shows due count */
+{const _h=V.hub;V.hub=function(r){_h(r);try{const n=due().length;if(n)[...r.querySelectorAll('button')].forEach(b=>{if(/^Deep dives/.test(b.textContent)&&!/\(\d+ due\)/.test(b.textContent))b.textContent='Deep dives ('+n+' due)'})}catch(e){}}}
+/* toast log */
+{const _t=toast;toast=function(t,o){try{if(t&&typeof t==='string'){S.tlog=S.tlog||[];const l=S.tlog[S.tlog.length-1];if(!l||l[1]!==t){S.tlog.push([Date.now(),t]);if(S.tlog.length>40)S.tlog.shift()}}}catch(e){}return _t.apply(this,arguments)}}
+/* mailbox in 3 tabs */
+const TABS=[['friends','Friends'],['prizes','Trophies and prizes'],['notes','Notifications']];
+const mailSplit=()=>{const tr=[],nt=[];(S.mail||[]).forEach(b=>(b.items||[]).forEach(it=>(it.note?nt:tr).push(it)));return[tr,nt]};
+const unreadF=()=>{try{return Object.values(S.munread||{}).reduce((a,b)=>a+b,0)}catch(e){return 0}};
+const markRead=()=>{const m=S.mail||[];if(m.some(x=>!x.read)){m.forEach(x=>x.read=true);save();setTimeout(()=>{try{window.__drawRoom()}catch(e){}},50)}};
+V.mail=function(r){ex();window.__mailMsg=1;const tab=window.__mtab||'friends';const[tr,nt]=mailSplit();
+ const cnt={friends:unreadF(),prizes:tr.length+((S.chapChest||[]).length),notes:nt.length};
+ r.append(el('h2','Mailbox'));const bar=el('div',null,'chips');bar.setAttribute('role','tablist');bar.style.flexWrap='wrap';
+ TABS.forEach(([k,t])=>{const b=el('button',t+(cnt[k]?' ('+cnt[k]+')':''));b.setAttribute('role','tab');b.setAttribute('aria-pressed',k===tab?'true':'false');b.onclick=()=>{window.__mtab=k;drawMore()};bar.append(b)});r.append(bar);
+ const pane=el('div');r.append(pane);
+ if(tab==='friends'){V.friends(pane);const h=pane.querySelector('h2');if(h)h.textContent='Friends and share card'}
+ else if(tab==='prizes'){
+  if((S.chapChest||[]).length)V.chests(pane);
+  pane.append(el('h3','Treasures and packs to open','sh'));
+  if(!tr.length)pane.append(el('p','Nothing waiting to be opened.','hint'));
+  else{pane.append(el('p',tr.length+' waiting. Open one, or open them all in a row.'));const oa=el('button','Open all '+tr.length);oa.onclick=()=>viewItems(tr.slice(),0);pane.append(oa);const qo=el('button','Open all quietly (no show)');qo.onclick=()=>{const n=tr.length;tr.forEach(it=>{try{mailConsume(it)}catch(_){}});toast('Opened '+n+' quietly. Nothing is lost, it all counts.');setTimeout(drawMore,60)};pane.append(qo);
+   const L=el('div',null,'ilist');tr.forEach(it=>{const row=el('div',null,'irow'),ic=el('div',null,'ic');ic.innerHTML=itIcon(it,44);const tx=el('div',null,'tx');tx.append(el('b',it.n),el('span',it.d||''));const ob=el('button','Open');ob.onclick=()=>viewItems([it],0);row.append(ic,tx,ob);L.append(row)});pane.append(L)}
+  pane.append(el('h3','Trophies and decor','sh'));const tc=el('button','Open the trophy case');tc.onclick=()=>{window.__fromMail=0;MV='troph';drawMore()};const wb=el('button','Open wardrobe and decor');wb.onclick=()=>{window.__fromMail=0;MV='wardrobe';drawMore()};pane.append(tc,wb);markRead()}
+ else{
+  pane.append(el('h3','Notifications','sh'));
+  if(!nt.length)pane.append(el('p','No notifications waiting.','hint'));
+  else{const ca=el('button','Clear all '+nt.length);ca.onclick=()=>{nt.forEach(it=>{try{mailConsume(it)}catch(_){}});setTimeout(drawMore,60)};pane.append(ca);
+   const L2=el('div',null,'ilist');nt.forEach(it=>{const row=el('div',null,'irow'),tx=el('div',null,'tx');tx.append(el('b',it.n));const cb=el('button','Clear');cb.onclick=()=>{try{mailConsume(it)}catch(_){}setTimeout(drawMore,60)};row.append(tx,cb);L2.append(row)});pane.append(L2)}
+  pane.append(el('h3','Recent pop-ups','sh'));const lg=(S.tlog||[]).slice().reverse();
+  if(!lg.length)pane.append(el('p','Pop-up messages you have seen will be listed here, newest first.','hint'));
+  else{pane.append(el('p','The last '+lg.length+' small messages that popped up, in case you missed one.','hint'));const L3=el('div',null,'ilist');lg.forEach(([ts,tx0])=>{const row=el('div',null,'irow'),tx=el('div',null,'tx');const d=new Date(ts);tx.append(el('b',tx0),el('span',d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})));row.append(tx);L3.append(row)});pane.append(L3);const cl=el('button','Clear this list');cl.onclick=()=>{S.tlog=[];save();drawMore()};pane.append(cl)}
+  markRead()}};
+{const _dm=drawMore;drawMore=function(){if(MV!=='mail'&&MV!=='msgs')window.__mailMsg=0;return _dm.apply(this,arguments)}}
+{const _o=openMore;openMore=function(v){window.__mailMsg=v==='mail'?1:0;if(v==='mail')window.__mtab='friends';_o(v)}}
+})();
+
 /* shop panel */
 (function(){const st=document.createElement('style');st.textContent='.shopp{position:fixed;left:0;right:0;z-index:60;background:#a9bc8f;border:4px solid #17220f;border-left:0;border-right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 10px}.shlights{display:block;width:100%;background:#8fa376}.shbulb{animation:shb 1.2s steps(1) infinite}.shbulb.b1{animation-delay:-.4s}.shbulb.b2{animation-delay:-.8s}@keyframes shb{0%{fill:#f2f8e4}50%{fill:#6f8656}}.shhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 4px}.shsign{max-width:70%;height:auto}@keyframes shch{to{stroke-dashoffset:-20}}.shchase{animation:shch .8s linear infinite}.shx{min-height:36px;padding:2px 12px}.shaw{display:block;width:100%;height:16px}.shkeep{display:flex;align-items:flex-end;gap:8px;padding:8px 10px 0}.shsp{cursor:pointer;flex:none;animation:shbob 2.4s steps(2) infinite}@keyframes shbob{50%{transform:translateY(-2px)}}.shbub{position:relative;flex:1;min-height:44px;background:#f2f8e4;border:3px solid #17220f;border-radius:6px;padding:7px 10px;font:600 13px Lexend,sans-serif;color:#17220f;opacity:0;transform:scale(.9);transform-origin:0 70%;transition:opacity .15s,transform .15s;align-self:center}.shbub.on{opacity:1;transform:none}.shbub:before{content:"";position:absolute;left:-12px;top:18px;border:6px solid transparent;border-right-color:#17220f}.shbub:after{content:"";position:absolute;left:-7px;top:20px;border:4px solid transparent;border-right-color:#f2f8e4}.shmoney{margin:6px 10px;font:700 14px Lexend,sans-serif;color:#17220f}.shrow{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;margin:6px 10px;padding:6px;border:3px solid #17220f;background:#bccca2;color:#17220f}.shic{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#d6e4bd;border:2px solid #17220f;color:#17220f}.shtx b{display:block}.shtx small{display:block;font-weight:500;opacity:.9;font-size:12px}.shtx .shneed{font-weight:700;opacity:1}.shbuy{min-width:64px;min-height:44px}.shbuy[disabled]{opacity:.55}.shfoot{margin:8px 12px;font-size:12px;color:#17220f}html.rm .shbulb,html.rm .shchase,html.rm .shsp{animation:none}';document.head.append(st)})();
 /* desk picker + place from book */
