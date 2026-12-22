@@ -1222,7 +1222,7 @@ r.append(el('h3','Backup code','sh'),el('p','A text version you can paste into a
 r.append(el('h3','Restore','sh'),el('p','Restoring replaces what is on this device.','hint'));const rf=el('input');rf.type='file';rf.accept='application/json,.json';rf.setAttribute('aria-label','Backup file');const rm=el('p','','hint');rf.onchange=async()=>{if(!rf.files[0])return;try{restoreFrom(await rf.files[0].text())}catch(e){rm.textContent='That file is not an Inkling backup.'}};const rt=el('textarea');rt.rows=3;rt.placeholder='Paste a backup code';rt.setAttribute('aria-label','Paste backup code');const rb=el('button','Restore from code');let armed=false;rb.onclick=async()=>{if(!rt.value.trim()){rm.textContent='Paste a code first.';return}if(!armed){armed=true;rb.textContent='Tap again to replace this device’s data';return}try{restoreFrom(await ungz(rt.value))}catch(e){rm.textContent='That code did not work.';armed=false;rb.textContent='Restore from code'}};r.append(rf,rt,rb,rm)};
 setTimeout(()=>{const e=$('exp');if(e)e.onclick=()=>backupFile();const lo=$('loc');if(lo&&!$('accBtn')){const au=el('button','Audio','big');au.onclick=()=>{lo.hidden=true;openMore('aud')};const a=el('button','Accessibility options','big');a.id='accBtn';a.onclick=()=>{lo.hidden=true;openMore('acc')};const b=el('button','Backup and restore','big');b.onclick=()=>{lo.hidden=true;openMore('backup')};lo.append(au,a,b)}},300);
 /* hub */
-V.hub=r=>{ex();r.append(el('h2','More tools'));const T=[];if(giftReady())T.push(['gift','Open today’s present']);T.push(['flash','Flash book'],['evo','Evolution'],['review','Weekly review'],['tiny','Tiny wins'],['timer','Focus timer'],['plan','If-then plans'],['stats','Streak and graphs'],['gallery','Progress photos'],['refs','Reference library'],['wins','Wins jar'],['log','Sleep, mood, energy'],['rest','Rest day'],['rem','Reminders'],['aud','Audio'],['acc','Accessibility'],['backup','Backup and restore'],['sci','Training science'],['mlib','Mind library'],['mhist','Check-in history'],['src','Sources']);if(isShare())T.splice(T.findIndex(x=>x[0]==='tiny')+1,0,['fw','First week']);
+V.hub=r=>{ex();r.append(el('h2','More tools'));const T=[];if(giftReady())T.push(['gift','Open today’s present']);T.push(['flash','Flash book'],['evo','Evolution'],['review','Weekly review'],['tiny','Tiny wins'],['timer','Focus timer'],['plan','If-then plans'],['stats','Streak and graphs'],['gallery','Progress photos'],['refs','Reference library'],['wins','Wins jar'],['log','Sleep, mood, energy'],['rest','Rest day'],['rem','Reminders'],['aud','Audio'],['acc','Accessibility'],['backup','Backup and restore'],['sci','Training science'],['mlib','Mind library'],['dive','Deep dives'],['mhist','Check-in history'],['src','Sources']);if(isShare())T.splice(T.findIndex(x=>x[0]==='tiny')+1,0,['fw','First week']);
 const g=el('div',null,'tiles');T.forEach(([v,t])=>{const b=el('button',t);if(v==='timer'&&TM)b.textContent='Focus timer: '+tmText();if(v==='review'&&new Date().getDay()===0&&S.lastReview!==wkKey())b.textContent='Weekly review (new)';if(v==='rest'&&S.rest[day()])b.textContent='Rest day (on today)';if(v==='routine'){const q=(S.routine||[]).filter(i=>ROUT.some(x=>x.id===i));b.textContent=q.length?'My routine: '+q.reduce((n,i)=>n+rDone(i),0)+' of '+q.reduce((n,i)=>n+ROUT.find(x=>x.id===i).i.length,0):'Choose my routine'}if(v==='flash')b.textContent='Flash book: '+S.flash.length+' of '+FLN*2;if(v==='prompt'&&S.fprompt[day()])b.textContent='Daily flash prompt (done)';if(v==='backup'&&(!S.lastBackup||(new Date(day()+'T12:00:00')-new Date(S.lastBackup+'T12:00:00'))/864e5>14)&&S.xp>50)b.textContent='Backup and restore (due)';if(v==='fw'){const n=Object.keys(S.fw).filter(k=>S.fw[k]).length;b.textContent='First week: '+n+' of 7'}b.onclick=()=>{if(v==='gift'){openGift();drawMore();return}MV=v;drawMore()};g.append(b)});r.append(g)};
 
 {const _os=openStepSheet;openStepSheet=function(id,s,c,ci){_os(id,s,c,ci);try{if(id!=='mapGym')return;const ab=abKey(),box=document.createElement('div');box.id='stWork';const h=document.createElement('h3');h.className='sh';h.textContent='Today’s workout: '+ab;box.append(h);box.append(window.__dayNote(ab));const L=S.last||{};moves[ab].forEach(m=>{const d=exRow(m,'',window.__setLine(),`<input class="wt" aria-label="Weight and reps for ${esc(m)}" placeholder="${L[m]?'Last time: '+esc(L[m]):'Today: weight x reps'}" value="${esc((S.wt||{})[m]||'')}">`);const i=d.querySelector('input');if(i){i.dataset.m=m;i.oninput=e=>{S.wt=S.wt||{};S.wt[m]=e.target.value;save()}}box.append(d)});const fb=document.createElement('button');fb.textContent='Finish workout';fb.onclick=()=>{closeSheets();$('finish').click()};box.append(fb);const anchor=ssheet.querySelector('#stEx')||ssheet.querySelector('.task');(anchor.parentNode).insertBefore(box,anchor.nextSibling)}catch(e){}}}
@@ -3113,7 +3113,7 @@ window.__batTest=(lv,chg)=>{window.__bat=lv==null?null:{lv:lv,chg:!!chg};try{win
 const HG=[['today','Today and habits','Weekly review, tiny wins, focus timer, plans, reminders',/^(Open today|First week|Weekly review|Tiny wins|Focus timer|If-then|Wins jar|Rest day|Reminders)/],
 ['prog','Progress and logs','Streaks, progress photos, sleep and mood',/^(Streak|Progress photos|Sleep|Check-in history)/],
 ['art','Drawing and flash','Flash book, references, back wall, window views',/^(Flash book|Reference|Back wall|Window views)/],
-['learn','Training and Mind library','Training style and science, Mind library',/^(Training|Mind library)/],
+['learn','Training and Mind library','Training style and science, Mind library, Deep dives',/^(Training|Mind library|Deep dives)/],
 ['pet','Pet, room and trophies','Evolution, trophy case, wardrobe and decor',/^(Evolution|Trophy|Wardrobe)/],
 ['set','Settings and backup','Audio, accessibility, backup, sources',/^(Audio|Accessibility|Backup|Sources)/]];
 const HUBC={};HG.forEach(g=>HUBC[g[0]]=[g[1],g[2],g[3]]);const HNM=(k,i)=>(k==='art'&&(window.NOAREA||[]).includes('draw'))?(i?'Flash book, back wall, window views':'Flash book and decor'):HUBC[k][i];HUBC.other=['Other','More tools',/^$/];
@@ -4375,6 +4375,142 @@ setTimeout(()=>{if(window.INK_FRIEND){let n=0;const iv=setInterval(()=>{try{n++;
  if(document.getElementById('boot'))return;if(typeof S!=='undefined'&&(S.prof||S.introDone||S.dqSeen||(S.xp||0)>0)){clearInterval(iv);return}if(document.getElementById('setup')){clearInterval(iv);card(()=>{},()=>{})}}catch(_){clearInterval(iv)}},400)}},60);
 })();
 
+/* ---- Deep dives: short cited lessons from education sites ---- */
+(function(){
+Object.assign(SRCDB,{
+ pal:['Palomar College open textbook, Art 102: value, tone and shading','https://pressbooks.palomar.edu/art102/?p=2168'],
+ oal:['Online Art Lessons: how to judge tonal values (the squint test)','https://onlineartlessons.com/tutorial/how-to-judge-tonal-values-in-your-paintings/'],
+ cbq:['Creative Bloq: tonal values explained (nine-step value scale)','https://www.creativebloq.com/features/everything-you-need-to-know-about-tonal-values'],
+ apadp:['American Psychological Association: deliberate practice','https://www.apa.org/education/k12/practice-acquisition.aspx?item=1'],
+ carp:['Carpenter, Pan and Butler 2022, The science of effective learning with spacing and retrieval practice (Nature Reviews Psychology)','https://www.nature.com/articles/s44159-022-00089-1'],
+ dunr:['Dunlosky et al., Successive relearning (retrieval practice plus spacing)','https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-successive-relearning-dunlosky-greve-badali-wissman-rawson.pdf'],
+ nga:['National Gallery of Art: free online art learning resources','https://www.nga.gov/stories/free-online-art-learning-resources-students-teachers.html'],
+ dermnet:['DermNet NZ: tattoo reactions','https://dermnetnz.org/reactions/tattoo-reaction.html'],
+ mayot:['Mayo Clinic: tattoos, risks and precautions','https://www.mayoclinic.org/health/tattoos-and-piercings/MC00020'],
+ nmed:['Northwestern Medicine: tattoo and permanent makeup complications','https://www.nm.org/healthbeat/healthy-tips/Tattoo-and-Permanent-Makeup-Complications'],
+ pmct:['Review of cutaneous complications of tattoos (PMC, 2024)','https://pmc.ncbi.nlm.nih.gov/articles/PMC10816451/'],
+ niosh:['Keester and Sommerich 2017, Musculoskeletal discomfort, work postures and muscle activation among tattoo artists (Applied Ergonomics, via CDC Stacks)','https://stacks.cdc.gov/view/cdc/223070'],
+ osun:['Ohio State University news: being a tattoo artist is a pain in the neck','https://news.osu.edu/being-a-tattoo-artist-is-a-pain-in-the-neck-study-finds/'],
+ harvh:['Harvard Health: exercises for pain-free hands','https://www.health.harvard.edu/pain/exercises-for-pain-free-hands'],
+ assh:['American Society for Surgery of the Hand: hand and finger exercises','https://assh.org/handcare/condition/hand-finger-exercises'],
+ ohow:['Orthopaedic Hospital of Wisconsin: caring for your hands as an artist','https://www.ohow.com/?p=5854'],
+ acsm09:['ACSM position stand 2009: Progression models in resistance training for healthy adults','https://pubmed.ncbi.nlm.nih.gov/19204579/'],
+ nasmb:['NASM: strength training routines for beginners','https://www.nasm.org/resource-center/blog/training/strength-training-routines-beginners'],
+ nscap:['NSCA: principle-based program design','https://www.nsca.com/contentassets/ae95c28e2bdf43c7b69636eacd3e4c72/ptq3.2-3-principle-based_program_design.pdf'],
+ slmus:['Loprinzi 2016, Muscle-strengthening activity and sleep duration in US adults (PMC)','https://pmc.ncbi.nlm.nih.gov/articles/PMC4721352'],
+ anxc:['Anxiety Canada via HereToHelp BC: what is CBT?','https://www.heretohelp.bc.ca/infosheet/what-is-cbt'],
+ ccit:['Centre for Clinical Interventions (Western Australia): free self-help modules and handouts','https://www.cci.health.wa.gov.au'],
+ psyt:['Psychology Tools: anxiety handouts (including CCI sheets)','https://www.psychologytools.com/anxiety'],
+ nasm2:['National Autistic Society: meltdowns, a guide for all audiences','https://www.autism.org.uk/advice-and-guidance/behaviour/meltdowns/all-audiences'],
+ autsoc:['Autism Society: autistic meltdowns and shutdowns (2025)','https://autismsociety.org/wp-content/uploads/2025/07/AutismSociety_Autistic-Meltdowns-Shutdowns_2025-06V2F_Digital.pdf'],
+ aaa:['Ambitious about Autism: meltdowns and shutdowns','https://www.ambitiousaboutautism.org.uk/understanding-autism/behaviour/meltdowns-and-shutdowns'],
+ nhsleic:['Leicestershire Partnership NHS Trust: routines and autism','https://www.leicspart.nhs.uk/?p=52381'],
+ sipsy:['Simply Psychology: autistic meltdowns (prevention and recovery)','https://www.simplypsychology.org/autistic-meltdowns.html'],
+ hcdc:['Harvard Center on the Developing Child: executive function skills','https://developingchild.harvard.edu/wp-content/uploads/2024/10/InBrief-Executive-Function-Skills-for-Life-and-Learning-2.pdf'],
+ webmd:['WebMD: ADHD, organization and time management','https://www.webmd.com/add-adhd/features/cm/adhd-take-control-organization-time-management'],
+ ndi:['Neurodivergent Insights: executive functioning support','https://neurodivergentinsights.com/executive-function-helpers/'],
+ underst:['Understood: ADHD and executive function challenges','https://www.understood.org/en/articles/difference-between-executive-functioning-issues-and-adhd']
+});
+const N=()=>window.NOAREA||[];
+const DV=[
+['draw','Drawing',[
+ ['dv_val','See value before detail',[
+  'Value is how light or dark something is. A drawing with a wide range, from near white to near black, feels solid. A narrow range feels flat.',
+  'A nine-step value scale from white to black is a handy tool, because it has a true middle value.',
+  'Squint at your reference. Squinting hides small detail so you can see the big light and dark shapes that hold a drawing together.',
+  'Soft, even light shows more subtle tones than harsh light.'],
+  'Try this: squint at one object, then draw it using only three values: light, middle and dark.',['pal','oal','cbq']],
+ ['dv_free','Free art lessons from museums',[
+  'Museums such as the National Gallery of Art list free online lessons and collections you can study from.',
+  'Studying real drawings, not only tutorials, shows you how skilled artists simplify what they see.'],
+  'Try this: pick one old master drawing and copy only its main shapes and darkest darks.',['nga']]
+ ]],
+['ink','Tattooing',[
+ ['dv_rx','Ink reactions, in plain words',[
+  'Infection after tattooing is uncommon, and a clean room with sterile single-use equipment is the main protection.',
+  'The two most common reactions to pigment are allergic contact dermatitis and photoallergic dermatitis. They look like an inflamed, itchy, sometimes scaly rash.',
+  'Red pigment is named most often in allergic and lichenoid reactions, and a reaction can show up years after the tattoo was done.',
+  'Areas with poor circulation, such as below the knees, are more prone to infection.',
+  'Hepatitis B vaccination before a tattoo lowers a client\u2019s risk.'],
+  'Try this: ask every client about past ink or skin reactions, and tell them to see a doctor if a rash, swelling, fever or pus appears.',['dermnet','mayot','nmed','pmct']],
+ ['dv_body','Protecting the artist\u2019s body',[
+  'In an Ohio State study with a US government safety lab, 71 percent of observed postures scored in the highest-risk bands. All 10 artists measured went over recommended limits in at least one muscle group, mostly the upper trapezius at the neck and shoulders.',
+  'In a survey of 34 artists, the most common complaints were back pain, headache, neck pain and eye pain.',
+  'The researchers suggested specialized chairs, more frequent breaks and changing positions. More research is still needed on what works best.',
+  'Hand and wrist stretches are usually held 15 to 30 seconds, done slowly and never into pain.',
+  'Pain, numbness or tingling is a reason to stop and see a physical therapist or doctor, not to push through.'],
+  'Try this: set a quiet timer, and at each break roll your shoulders, look across the room, and stretch your wrists gently.',['niosh','osun','harvh','assh','ohow']]
+ ]],
+['gym','Strength and recovery',[
+ ['dv_ov','The three rules that run every program',[
+  'The foremost principles of resistance training progression are progressive overload, specificity and variation.',
+  'Progressive overload means gradually asking a bit more of your body over time, with more reps, more weight or better form.',
+  'Beginner programs are often two to three full-body sessions a week built on five patterns: squat, hinge, push, pull and carry.',
+  'Starting ranges differ between sources and goals, for example 12 to 20 reps at light loads for a first phase, or 8 to 12 for novices. Both begin well below your limit.'],
+  'Try this: next session, add one rep to your easiest exercise before adding weight.',['acsm09','nasmb','nscap']],
+ ['dv_sl','Sleep is part of training',[
+  'In a large US health survey, adults who did muscle-strengthening activity had higher odds of meeting the 7 to 8 hour sleep guideline.',
+  'Sleeping under 7 or over 9 hours a night is linked with worse health outcomes in adults, so aim for steady sleep, not extremes.',
+  'Training and sleep help each other, but this research shows association, not proof of cause.'],
+  'Try this: pick a fixed wind-down time tonight and keep it for a week.',['slmus']]
+ ]],
+['mind','Mind skills',[
+ ['dv_cbt','Free CBT skills you can practice',[
+  'CBT, or cognitive behavioural therapy, is a researched treatment. Its skills get easier the more you practice them.',
+  'Anxiety Canada\u2019s free MindShift CBT app and the Centre for Clinical Interventions in Western Australia offer free modules and handouts on worry, panic and unhelpful thinking styles.',
+  'Common handout topics include the vicious cycle of anxiety, spotting unhelpful thinking styles and testing a worry with a small experiment.',
+  'These are self-help tools. They do not replace a professional if things feel heavy or last a long time.'],
+  'Try this: write one worry, then write what you predict, and check later what really happened.',['anxc','ccit','psyt']],
+ ['dv_ov2','Overload, meltdowns and shutdowns',[
+  'An autistic meltdown is an involuntary response to overwhelming stress or sensory input. It is not bad behaviour. A shutdown is a quieter, inward version, like a freeze response.',
+  'Common triggers are sensory overload, sudden changes, feeling misunderstood and social exhaustion.',
+  'What helps: notice early signs, reduce sensory demands, find a quiet low-stimulation space, give extra time to recover and avoid lots of questions in the moment.',
+  'Afterward, rest and treat yourself kindly, then look for patterns so you can plan ahead.'],
+  'Try this: write a short card on your phone that says what you need when overloaded, such as a quiet space and some time.',['nasm2','autsoc','aaa','sipsy']]
+ ]],
+['routine','Habits and routines',[
+ ['dv_ef','Executive function in plain words',[
+  'Executive function is a set of skills built on three things: working memory, mental flexibility and self-control.',
+  'Many ADHD-friendly strategies make tasks easier to start and cut decisions. Break big jobs into tiny, specific steps, such as \u201cload dishwasher\u201d instead of \u201cclean kitchen\u201d.',
+  'Body doubling means working beside another person, in person or online. Many people with ADHD say it helps, though most evidence so far is personal reports.',
+  'External scaffolding such as timers, lists and visual schedules does the job that memory and time sense find hard.'],
+  'Try this: choose one task you keep avoiding and write only its first two-minute step.',['hcdc','webmd','ndi','underst']],
+ ['dv_rt','Routines, change and predictability',[
+  'Familiar routines can lower anxiety and make the world feel safer, especially for autistic people.',
+  'Plan for disruption ahead of time with a short if-then script, for example: if my plan is cancelled, I take a ten-minute break to reset.',
+  'Visual schedules and clear plans reduce the cost of change.',
+  'A routine that stops helping can be adjusted. It is a tool for you, not a rule you owe anything.'],
+  'Try this: write one if-then script for the thing that most often derails your day.',['nhsleic','sipsy']]
+ ]],
+['learn','Learning how to learn',[
+ ['dv_lr','Practice that actually sticks',[
+  'Deliberate practice is purposeful repetition aimed at improving, with attention and feedback. Simply repeating a task does not improve it by itself.',
+  'Spacing (short sessions spread over days) and retrieval practice (trying to recall or draw something before you look) are two of the best-supported learning strategies.',
+  'Combining them is called successive relearning: try to retrieve it, check yourself, and come back again after a gap.'],
+  'Try this: draw an object from memory, compare it with the real one, then try again in two days.',['apadp','carp','dunr']]
+ ]]];
+const SRCG=[['Deep dives: drawing and learning',['pal','oal','cbq','nga','apadp','carp','dunr'],'draw'],['Deep dives: tattoo health and the artist\u2019s body',['dermnet','mayot','nmed','pmct','niosh','osun','harvh','assh','ohow'],'ink'],['Deep dives: strength and recovery',['acsm09','nasmb','nscap','slmus'],''],['Deep dives: Mind skills',['anxc','ccit','psyt','nasm2','autsoc','aaa','sipsy'],''],['Deep dives: routines and executive function',['nhsleic','hcdc','webmd','ndi','underst'],'']];
+const _src=V.src;V.src=function(r){_src(r);SRCG.forEach(([t,ids,area])=>{if(area&&N().includes(area))return;r.append(el('h3',t,'sh'));const ul=el('ul');srcLi(ids,ul);r.append(ul)})};
+V.dive=r=>{if(typeof ex==='function'){try{ex()}catch(e){}}
+ r.append(el('h2','Deep dives'),el('p','Short lessons gathered from universities, hospitals, health agencies and education sites in December 2026. Each one lists its sources. This is general education, not medical or mental health advice. If you are in crisis, call or text 988 in the US, or visit findahelpline.com for other countries.','hint'));
+ S.dive=S.dive||{};let tot=0,got=0;
+ DV.forEach(([area,title,items])=>{if(area==='draw'&&N().includes('draw'))return;if(area==='ink'&&N().includes('ink'))return;
+  r.append(el('h3',title,'sh'));
+  items.forEach(([id,t,pts,tryit,srcs])=>{tot++;if(S.dive[id])got++;
+   const d=document.createElement('details');d.className='srcbox';const sm=document.createElement('summary');sm.textContent=(S.dive[id]?'\u2713 ':'')+t;d.append(sm);
+   const ul=el('ul');pts.forEach(p=>ul.append(el('li',p)));d.append(ul,el('p',tryit,'hint'));
+   const h=el('h4','Sources','sh');const su=el('ul');srcLi(srcs,su);d.append(h,su);
+   d.addEventListener('toggle',()=>{if(d.open&&!S.dive[id]){S.dive[id]=1;sm.textContent='\u2713 '+t;save()}});
+   r.append(d)})});
+ const n=document.createElement('p');n.className='hint';n.textContent='Read '+got+' of '+tot+' lessons.';r.append(n)};
+})();
+
+
+/* lesson plans: new sources are attached to matching chapters */
+{const _sf=srcFor;const X=[[/^mapDraw\|.*(seeing|realism|light|value)/i,['pal','oal','cbq']],[/^mapDraw\|.*(imagination|mastery|composition)/i,['apadp','carp','dunr']],[/^mapDraw\|/i,['apadp','carp']],
+[/^mapInk\|.*(clean setup|safety, law)/i,['dermnet','niosh']],[/^mapInk\|.*(healing|touch-up)/i,['dermnet','mayot','nmed','pmct']],[/^mapInk\|.*(business|style and career|line work|shading|black and gray|black and color)/i,['niosh','osun','harvh','assh','ohow']],
+[/^mapGym\|.*(recovery|sleep)/i,['slmus']],[/^mapGym\|/i,['acsm09','nasmb','nscap']],[/^path\|/i,['anxc','ccit','hcdc']]];
+srcFor=function(id,cn){const k=id+'|'+cn;let a=_sf(id,cn).slice();X.forEach(([re,ids])=>{if(re.test(k))ids.forEach(i=>{if(!a.includes(i))a.push(i)})});return a.slice(0,10)}}
 /* shop panel */
 (function(){const st=document.createElement('style');st.textContent='.shopp{position:fixed;left:0;right:0;z-index:60;background:#a9bc8f;border:4px solid #17220f;border-left:0;border-right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 10px}.shlights{display:block;width:100%;background:#8fa376}.shbulb{animation:shb 1.2s steps(1) infinite}.shbulb.b1{animation-delay:-.4s}.shbulb.b2{animation-delay:-.8s}@keyframes shb{0%{fill:#f2f8e4}50%{fill:#6f8656}}.shhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 4px}.shsign{max-width:70%;height:auto}@keyframes shch{to{stroke-dashoffset:-20}}.shchase{animation:shch .8s linear infinite}.shx{min-height:36px;padding:2px 12px}.shaw{display:block;width:100%;height:16px}.shkeep{display:flex;align-items:flex-end;gap:8px;padding:8px 10px 0}.shsp{cursor:pointer;flex:none;animation:shbob 2.4s steps(2) infinite}@keyframes shbob{50%{transform:translateY(-2px)}}.shbub{position:relative;flex:1;min-height:44px;background:#f2f8e4;border:3px solid #17220f;border-radius:6px;padding:7px 10px;font:600 13px Lexend,sans-serif;color:#17220f;opacity:0;transform:scale(.9);transform-origin:0 70%;transition:opacity .15s,transform .15s;align-self:center}.shbub.on{opacity:1;transform:none}.shbub:before{content:"";position:absolute;left:-12px;top:18px;border:6px solid transparent;border-right-color:#17220f}.shbub:after{content:"";position:absolute;left:-7px;top:20px;border:4px solid transparent;border-right-color:#f2f8e4}.shmoney{margin:6px 10px;font:700 14px Lexend,sans-serif;color:#17220f}.shrow{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;margin:6px 10px;padding:6px;border:3px solid #17220f;background:#bccca2;color:#17220f}.shic{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#d6e4bd;border:2px solid #17220f;color:#17220f}.shtx b{display:block}.shtx small{display:block;font-weight:500;opacity:.9;font-size:12px}.shtx .shneed{font-weight:700;opacity:1}.shbuy{min-width:64px;min-height:44px}.shbuy[disabled]{opacity:.55}.shfoot{margin:8px 12px;font-size:12px;color:#17220f}html.rm .shbulb,html.rm .shchase,html.rm .shsp{animation:none}';document.head.append(st)})();
 /* desk picker + place from book */
