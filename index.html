@@ -2902,7 +2902,7 @@ function build(){nb=document.createElement('div');nb.id='nowbar';nb.setAttribute
  nb.append(tg,pp,nx,nm);document.body.append(nb)}
 window.nbUp=function(){try{if(!nb||!nb.isConnected)build();const bb=document.querySelector('.bbar');const show=!document.getElementById('setup')&&!document.getElementById('boot');
  const open=S.nowOpen!==false;nb.classList.toggle('on',show);nb.classList.toggle('shut',!open);
- if(bb){const h=bb.offsetHeight;nb.style.bottom=h+'px';document.documentElement.style.setProperty('--nbh',(show?(open?32:30):0)+'px')}
+ if(bb){const h=bb.offsetHeight;nb.style.bottom=h+'px';try{const tp=document.getElementById('top');document.documentElement.style.setProperty('--bh',h+'px');if(tp)document.documentElement.style.setProperty('--th',tp.offsetHeight+'px')}catch(_){}document.documentElement.style.setProperty('--nbh',(show?(open?32:30):0)+'px')}
  document.body.classList.toggle('nbpad',show);
  const on=!!(S.music&&S.music.on),pp=nb.querySelector('.pp');
  pp.innerHTML=ic(on?PAUSE:PLAY,14);pp.setAttribute('aria-label',on?'Pause music':'Play music');
