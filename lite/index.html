@@ -3455,7 +3455,7 @@ V.meditate=r=>{ex();r.append(el('h2','Guided meditation'));
 const drop=()=>{if(cv){cv.remove();cv=null}const o=document.getElementById('introcover');o&&o.remove()};
 const go=()=>{try{
 if(document.getElementById('petpick')||document.getElementById('mchk')){drop();return}
-S.introDone=1;S.mquizDone=false;S.mfocus=null;S.mdone={};save();redoIntro();setTimeout(drop,60)}catch(e){drop()}};
+const run=()=>{try{S.introDone=1;S.mquizDone=false;S.mfocus=null;S.mdone={};save();redoIntro();setTimeout(drop,60)}catch(e){drop()}};if(window.__instGate)window.__instGate(run,drop);else run()}catch(e){drop()}};
 const chk=()=>{try{if(window.INK_FRIEND){drop();return}if(document.getElementById('boot')||typeof S==='undefined'||typeof redoIntro!=='function'||!document.getElementById('walker')||(window.claude&&!loaded&&tries<14)){if(++tries<60)setTimeout(chk,500);else drop();return}
 let fr=false;try{fr=localStorage.getItem('ink_reset')==='1'}catch(e){}
 if(fr){try{localStorage.removeItem('ink_reset')}catch(e){}go();return}
@@ -4331,6 +4331,47 @@ window.__secGate=k=>{try{if(!SEC[k]||typeof S==='undefined')return false;if(!sec
  if(S.tabSeen[k])return false;if(window.__introFlow||document.querySelector('#labintro,#secintro,#petpick,#setup,#boot,#introcover,#bodyq,#mchk'))return false;
  secOpen(k);return true}catch(e){return false}};
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!=='mind'&&SEC[k])setTimeout(()=>window.__secGate(k),150)});
+})();
+
+/* ===== add-to-home-screen card (browser, first load) ===== */
+(function(){
+const INK='#17220f',BG='#a9bc8f',CARD='#bccca2',WH='#f2f8e4';
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(_){return false}};
+const installable=()=>!!document.querySelector('link[rel=manifest]');
+const ua=navigator.userAgent||'';
+const plat=()=>{if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return'ios';if(/Android/.test(ua))return'android';return'desktop'};
+const asked=()=>{try{return localStorage.getItem('pwa_asked')==='1'}catch(_){return false}};
+const mark=()=>{try{localStorage.setItem('pwa_asked','1')}catch(_){}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+window.addEventListener('appinstalled',()=>{window.__installed=true});
+{const st=document.createElement('style');st.textContent=`#instcard{position:fixed;inset:0;z-index:99995;background:${BG};color:${INK};display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;font-family:system-ui,sans-serif}#instcard .ib{width:100%;max-width:420px;box-sizing:border-box;background:${CARD};border:4px solid ${INK};padding:18px 16px;margin:auto}#instcard h2{margin:0 0 8px;font-size:21px}#instcard p{margin:0 0 10px;font-size:15px;line-height:1.45}#instcard ol{margin:0 0 12px;padding-left:22px;font-size:15px;line-height:1.5}#instcard li{margin-bottom:6px}#instcard button{width:100%;min-height:48px;font:700 16px system-ui,sans-serif;border:3px solid ${INK};border-radius:0;cursor:pointer;margin-top:6px;background:${WH};color:${INK}}#instcard button.pri{background:${INK};color:${WH}}#instcard .ico{width:56px;height:56px;float:right;margin:0 0 6px 10px;image-rendering:pixelated;border:3px solid ${INK};background:${BG}}`;document.head.append(st)}
+function card(onContinue,onInstalled){
+ if(document.getElementById('instcard'))return;const p=plat();
+ const ov=document.createElement('div');ov.id='instcard';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Add Inkling to your home screen');
+ const b=document.createElement('div');b.className='ib';
+ const ic=document.createElement('img');ic.className='ico';ic.alt='';try{ic.src=document.querySelector('link[rel=apple-touch-icon],link[rel=icon]').href}catch(_){ic.remove()}
+ const h=el('h2','Add Inkling to your home screen'),lead=el('p','Open it like a real app, full screen, with your progress saved. Do this before you start so everything lives in one place.');
+ if(ic.parentNode!==null||ic.src)b.append(ic);b.append(h,lead);
+ const bx=el('div');b.append(bx);
+ const cont=el('button','Not now, continue in the browser');cont.type='button';
+ const close=()=>{ov.remove()};
+ cont.onclick=()=>{mark();close();try{onContinue&&onContinue()}catch(_){}};
+ const showSteps=()=>{bx.textContent='';
+  if(p==='ios'){const o=el('ol');['Tap the Share button (a square with an arrow pointing up) in your browser\u2019s toolbar.','Scroll down and tap \u201cAdd to Home Screen\u201d.','Tap Add, then open Inkling from your home screen.'].forEach(t=>o.append(el('li',t)));bx.append(o)}
+  else if(p==='android'){const o=el('ol');['Tap the browser menu (the three dots).','Tap \u201cAdd to Home screen\u201d or \u201cInstall app\u201d.','Open Inkling from your home screen.'].forEach(t=>o.append(el('li',t)));bx.append(o)}
+  else{bx.append(el('p','On a computer, look for the install icon at the right of the address bar, or open the browser menu and choose Install or Add to Home Screen.'))}};
+ if(p!=='ios'&&window.__bip){const go=el('button','Add to home screen','pri');go.type='button';go.onclick=async()=>{try{const e=window.__bip;window.__bip=null;e.prompt();const r=await e.userChoice;if(r&&r.outcome==='accepted'){bx.textContent='';lead.textContent='Added! Open Inkling from your home screen to begin. It will start with the welcome tour.';const ok=el('button','Close','pri');ok.type='button';ok.onclick=()=>{close();try{onInstalled&&onInstalled()}catch(_){}};bx.append(ok);cont.remove();return}}catch(_){}showSteps()};bx.append(go)}
+ else showSteps();
+ b.append(cont);ov.append(b);document.body.append(ov);
+ try{const f=bx.querySelector('button')||cont;f.focus()}catch(_){}}
+window.installCard=card;
+/* gate before the welcome tour: browser + installable + first time only */
+window.__instGate=function(next,skipped){
+ try{if(standalone()||!installable()||asked()){next();return}
+  card(next,()=>{skipped&&skipped()})}catch(e){next()}};
+/* friend builds: show the card over the setup screen the first time */
+setTimeout(()=>{if(window.INK_FRIEND){let n=0;const iv=setInterval(()=>{try{n++;if(n>80||standalone()||!installable()||asked()){clearInterval(iv);return}
+ if(document.getElementById('boot'))return;if(typeof S!=='undefined'&&(S.prof||S.introDone||S.dqSeen||(S.xp||0)>0)){clearInterval(iv);return}if(document.getElementById('setup')){clearInterval(iv);card(()=>{},()=>{})}}catch(_){clearInterval(iv)}},400)}},60);
 })();
 
 /* shop panel */
