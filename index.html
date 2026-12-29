@@ -4224,7 +4224,6 @@ const C=[
 {id:'atomic',n:'Atomic glow',s:'aura',t:'boomtap',r:4,p:()=>`<g><animateTransform attributeName="transform" type="rotate" from="0 8 6.5" to="360 8 6.5" dur="5s" repeatCount="indefinite"/>`+[0,60,120].map(a=>`<ellipse cx="8" cy="6.5" rx="9.5" ry="3.2" fill="none" stroke="${CW}" stroke-width=".4" transform="rotate(${a} 8 6.5)"/>`).join('')+`<circle cx="17.5" cy="6.5" r=".7" fill="${CW}"/><circle cx="2.5" cy="3" r=".7" fill="${CW}"/></g>`,gl:1},
 {id:'bell',n:'Door bell charm',s:'neck',t:'knock',r:2,p:()=>`<path d="M5.8 9.4Q8 11.4 10.2 9.4" fill="none" stroke="${CI}" stroke-width=".4"/><path d="M6.6 13.4Q6.8 10.8 8 10.8Q9.2 10.8 9.4 13.4Z" ${cst(CW,.3)}/><circle cx="8" cy="13.8" r=".55" fill="${CI}"/>`},
 {id:'glowstars',n:'Glow-in-the-dark stars',s:'ceil',t:'knockn',r:3,gl:1,w:(c)=>{let o='';for(let i=0;i<11;i++){const x=c.RW*(.06+((i*37)%88)/100),y=16+((i*53)%60),s=3+(i%3)*1.5;o+=`<path class="ctw d${i%4}" d="M${x} ${y-s}l${s*.3} ${s*.7}l${s*.7} ${s*.3}l${-s*.7} ${s*.3}l${-s*.3} ${s*.7}l${-s*.3} ${-s*.7}l${-s*.7} ${-s*.3}l${s*.7} ${-s*.3}z" fill="${CW}" stroke="${CI}" stroke-width="1.5"/>`}return o}},
-{id:'eotm',n:'Employee of the month',s:'wall',t:'cw9',r:3,w:(c)=>''},
 ];
 try{C.forEach(c=>{if(!COSBY[c.id]){COS.push(c);COSBY[c.id]=c}})}catch(e){}
 })();
@@ -4700,7 +4699,7 @@ function decor(){const m=msheet;if(MV==='hub'||MV==='msgs')return;const kids=[..
 
 /* eotm + balloons */
 (function(){
-const mult=()=>(S.cu&&S.cu.eotm)?1.5:1;window.__xpMult=mult;
+const mult=()=>((S.tr&&S.tr.cw9)||(S.cu&&S.cu.eotm))?1.5:1;window.__xpMult=mult;
 const _e=earn;earn=function(k,x){return _e(k,Math.max(1,Math.round(x*mult())))};
 const _r=render;render=function(){_r();try{let b=document.getElementById('eotmst');const st=document.getElementById('stats');if(!st)return;if(mult()>1){if(!b){b=document.createElement('p');b.id='eotmst';b.style.cssText='margin:4px 0 0;font-weight:700;border:2px solid #17220f;padding:2px 6px;display:inline-block;font-size:13px';st.after(b)}b.textContent='\u2605 Employee of the month: +50% ink from everything'}else if(b)b.remove()}catch(e){}};
 const room=document.getElementById('room');
